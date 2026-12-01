@@ -1185,22 +1185,12 @@
         }
 
         async function loadReactions() {
-            const commentIds = comments
-                .map(comment => comment.id)
-                .filter(Boolean);
-
-            if (!commentIds.length) {
-                reactions = [];
-                return;
-            }
-
             const { data, error } =
                 await supabase
                     .from(
                         "game_comment_reactions"
                     )
-                    .select("id,comment_id,user_id,reaction")
-                    .in("comment_id", commentIds);
+                    .select("*");
 
             if (error) {
                 console.error(
@@ -1245,7 +1235,7 @@
 
         async function updateLoginState() {
             const { data } =
-                await window.getCurrentAuthUserResponse();
+                await supabase.auth.getUser();
 
             currentUser =
                 data?.user || null;

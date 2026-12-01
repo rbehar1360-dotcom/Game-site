@@ -4,7 +4,7 @@
 
 async function getCurrentUser() {
     const { data, error } =
-        await window.getCurrentAuthUserResponse();
+        await supabaseClient.auth.getUser();
 
     if (error) {
         console.error(
@@ -64,24 +64,39 @@ async function setupLikes() {
     }
 
 
-    const gameIds = [...new Set(gameData.map(game => game.gameId))];
-    const { data: likeCounts, error: likeCountsError } =
-        await supabaseClient.rpc("get_like_counts_for_games", {
-            p_game_ids: gameIds
-        });
+    // =========================================
+    // LOAD ALL LIKE COUNTS IN PARALLEL
+    // =========================================
 
-    if (likeCountsError) {
-        console.error("Could not load game like counts:", likeCountsError);
-    } else {
-        const countsByGameId = new Map(
-            (likeCounts || []).map(row => [row.game_id, row.like_count])
-        );
+    await Promise.all(
 
-        gameData.forEach(game => {
+        gameData.map(async game => {
+
+            const { count, error } =
+                await supabaseClient
+                    .from("likes")
+                    .select("*", {
+                        count: "exact",
+                        head: true
+                    })
+                    .eq("game_id", game.gameId);
+
+            if (error) {
+
+                console.error(
+                    "Could not get likes:",
+                    error
+                );
+
+                return;
+            }
+
             game.likeCount.textContent =
-                countsByGameId.get(game.gameId) || 0;
-        });
-    }
+                count || 0;
+
+        })
+
+    );
 
 
     // =========================================
@@ -361,9 +376,6 @@ document.querySelectorAll(".game-link").forEach(link => {
 let favoritesUserId = null;
 let favoritesInitialized = false;
 let favoritesRequestId = 0;
-let favoritesLoadingUserId = null;
-let favoritesLoadPromise = null;
-const favoriteGameIds = new Set();
 
 /*
  * Favorites are handled with event delegation so sorting the game cards
@@ -399,7 +411,7 @@ function clearFavoriteUI() {
 }
 
 async function getCurrentUser() {
-    const { data, error } = await window.getCurrentAuthUserResponse();
+    const { data, error } = await supabaseClient.auth.getUser();
 
     if (error) {
         console.error("Could not get current user:", error);
@@ -410,66 +422,47 @@ async function getCurrentUser() {
 }
 
 async function loadFavorites(user = null) {
+    const requestId = ++favoritesRequestId;
+
     if (!user) {
         user = await getCurrentUser();
     }
 
+    // Ignore an older request if the auth state changed while loading.
+    if (requestId !== favoritesRequestId) return;
+
     if (!user) {
-        favoritesRequestId++;
         favoritesUserId = null;
-        favoriteGameIds.clear();
         clearFavoriteUI();
         return;
     }
 
-    if (favoritesLoadingUserId === user.id && favoritesLoadPromise) {
-        return favoritesLoadPromise;
-    }
-
-    const requestId = ++favoritesRequestId;
     favoritesUserId = user.id;
 
-    const request = (async () => {
-        const { data: favorites, error } = await supabaseClient
-            .from("favorites")
-            .select("game_id")
-            .eq("user_id", user.id);
+    const { data: favorites, error } = await supabaseClient
+        .from("favorites")
+        .select("game_id")
+        .eq("user_id", user.id);
 
-        if (error) {
-            console.error("Could not load favorites:", error);
-            return;
-        }
-
-        if (requestId !== favoritesRequestId) return;
-
-        const loadedFavoriteIds = new Set(
-            (favorites || []).map(favorite => favorite.game_id)
-        );
-
-        favoriteGameIds.clear();
-        loadedFavoriteIds.forEach(gameId => favoriteGameIds.add(gameId));
-
-        getFavoriteButtons().forEach(button => {
-            const wrapper = button.closest(".game-wrapper");
-            const gameId = wrapper?.dataset.gameId;
-
-            setFavoriteButton(button, favoriteGameIds.has(gameId));
-        });
-
-        await sortFavoriteGames(favoriteGameIds);
-    })();
-
-    favoritesLoadingUserId = user.id;
-    favoritesLoadPromise = request;
-
-    try {
-        await request;
-    } finally {
-        if (favoritesLoadPromise === request) {
-            favoritesLoadingUserId = null;
-            favoritesLoadPromise = null;
-        }
+    if (error) {
+        console.error("Could not load favorites:", error);
+        return;
     }
+
+    if (requestId !== favoritesRequestId) return;
+
+    const favoriteIds = new Set(
+        (favorites || []).map(favorite => favorite.game_id)
+    );
+
+    getFavoriteButtons().forEach(button => {
+        const wrapper = button.closest(".game-wrapper");
+        const gameId = wrapper?.dataset.gameId;
+
+        setFavoriteButton(button, favoriteIds.has(gameId));
+    });
+
+    await sortFavoriteGames(favoriteIds);
 }
 
 async function sortFavoriteGames(favoriteIds = null) {
@@ -571,6 +564,7 @@ async function toggleFavorite(button) {
 
     try {
 
+        // Check the database for the actual current state.
         const { data: existingFavorite, error: findError } =
             await supabaseClient
                 .from("favorites")
@@ -580,7 +574,11 @@ async function toggleFavorite(button) {
                 .maybeSingle();
 
         if (findError) {
-            console.error("Could not check favorite:", findError);
+            console.error(
+                "Could not check favorite:",
+                findError
+            );
+
             return;
         }
 
@@ -593,8 +591,8 @@ async function toggleFavorite(button) {
             const { error } = await supabaseClient
                 .from("favorites")
                 .delete()
-                .eq("user_id", user.id)
-                .eq("game_id", gameId);
+                .eq("id", existingFavorite.id)
+                .eq("user_id", user.id);
 
             if (error) {
                 console.error(
@@ -605,7 +603,6 @@ async function toggleFavorite(button) {
                 return;
             }
 
-            favoriteGameIds.delete(gameId);
             setFavoriteButton(button, false);
         }
 
@@ -631,11 +628,13 @@ async function toggleFavorite(button) {
                 return;
             }
 
-            favoriteGameIds.add(gameId);
             setFavoriteButton(button, true);
+
         }
 
-        await sortFavoriteGames(favoriteGameIds);
+        // Reload from Supabase so the UI and database
+        // are guaranteed to be synchronized.
+        await loadFavorites(user);
         checkAchievements();
     }
 
@@ -674,6 +673,13 @@ if (!favoritesInitialized) {
 
 
 // =========================================
+// INITIAL FAVORITE LOAD
+// =========================================
+
+loadFavorites();
+
+
+// =========================================
 // AUTH STATE CHANGES
 // =========================================
 
@@ -681,8 +687,6 @@ if (!favoritesInitialized) {
 // - User logs in
 // - User logs out
 // - Session changes
-
-loadFavorites();
 
 supabaseClient.auth.onAuthStateChange(
     async (_event, session) => {
@@ -704,7 +708,6 @@ supabaseClient.auth.onAuthStateChange(
             favoritesRequestId++;
 
             favoritesUserId = null;
-            favoriteGameIds.clear();
 
             clearFavoriteUI();
 

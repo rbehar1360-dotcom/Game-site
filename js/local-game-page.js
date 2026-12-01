@@ -213,8 +213,7 @@
         submitButton.disabled = true;
         status.textContent = "Sending report...";
         try {
-            const { data: { user }, error: userError } =
-                await window.getCurrentAuthUserResponse();
+            const { data: { user }, error: userError } = await client.auth.getUser();
             if (userError) throw userError;
 
             const frame = document.getElementById("gameFrame") || document.querySelector("iframe");

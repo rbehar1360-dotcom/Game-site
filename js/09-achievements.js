@@ -409,7 +409,7 @@ async function openAchievements(userId, username) {
 
         const {
             data: userData
-        } = await window.getCurrentAuthUserResponse();
+        } = await supabaseClient.auth.getUser();
 
         const isOwnProfile =
             userData?.user?.id === userId;
@@ -491,7 +491,7 @@ if (achievementsButton) {
             const {
                 data: userData,
                 error
-            } = await window.getCurrentAuthUserResponse();
+            } = await supabaseClient.auth.getUser();
 
             console.log("Supabase user result:", userData);
             console.log("Supabase user error:", error);
@@ -630,7 +630,7 @@ document.addEventListener(
 // =========================================
 async function checkAchievements() {
     const { data: { user }, error: userError } =
-        await window.getCurrentAuthUserResponse();
+        await supabaseClient.auth.getUser();
 
     if (userError || !user) return;
 
