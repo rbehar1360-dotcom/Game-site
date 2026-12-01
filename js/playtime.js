@@ -9,8 +9,13 @@
     // =========================================
 
     function getGameId() {
-        const pathname = window.location.pathname;
-        const filename = pathname.substring(pathname.lastIndexOf('/') + 1).split('?')[0].split('#')[0];
+        const pathSegment = window.location.pathname
+            .split("/")
+            .filter(Boolean)
+            .pop() || "";
+        const filename = decodeURIComponent(pathSegment)
+            .replace(/\.html$/i, "")
+            .toLowerCase();
 
         const gameMap = {
   "pi.html": "pi",
@@ -174,7 +179,14 @@
   "OldSlimeRancher.html": "slime-rancher"
 };
 
-        return gameMap[filename] || null;
+        const mappedFilename = Object.keys(gameMap).find(key =>
+            key.replace(/\.html$/i, "").toLowerCase() === filename
+        );
+        const declaredGameId =
+            document.documentElement.dataset.gameId ||
+            (document.body && document.body.dataset.gameId);
+
+        return declaredGameId || (mappedFilename && gameMap[mappedFilename]) || null;
     }
 
     const gameId = getGameId();
@@ -652,7 +664,7 @@
     }
 
     if (!gameId) {
-        console.warn("⏱️ Could not determine game ID.");
+        console.warn(`⏱️ Could not determine game ID for "${window.location.pathname}".`);
         return;
     }
 
