@@ -150,6 +150,64 @@
                 var(--shadow);
         }
 
+        .classic-client-options {
+            display: flex;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 10px;
+        }
+
+        .classic-client-options[hidden] {
+            display: none;
+        }
+
+        .classic-client-label {
+            font-size: 14px;
+
+            font-weight: bold;
+        }
+
+        .classic-client-button {
+            background: var(--card);
+
+            color: var(--text);
+
+            border:
+                1px solid
+                var(--accent);
+
+            padding: 8px 12px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .classic-client-button:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 0 12px
+                var(--glow);
+        }
+
+        .classic-client-button.active {
+            background: var(--accent);
+
+            color: #001018;
+        }
+
 
         .version-button:hover {
             transform: translateY(-2px);
@@ -850,14 +908,62 @@ if (error) {
                 button
             );
 
+            document.getElementById(
+                "classicClientOptions"
+            ).hidden = false;
+
+            selectClassicClient(
+                "hosted",
+                document.getElementById(
+                    "hostedEaglercraftClient"
+                )
+            );
+
+        }
+
+        function selectClassicClient(
+            client,
+            button
+        ) {
+
+            document
+                .querySelectorAll(
+                    ".classic-client-button"
+                )
+                .forEach(
+                    clientButton => {
+
+                        const selected =
+                            clientButton === button;
+
+                        clientButton.classList.toggle(
+                            "active",
+                            selected
+                        );
+
+                        clientButton.setAttribute(
+                            "aria-pressed",
+                            String(selected)
+                        );
+
+                    }
+                );
+
+
+            const isLocal =
+                client === "local";
 
             setStatus(
-                "Eaglercraft 1.8.8"
+                isLocal
+                    ? "EaglercraftX 1.8.8 (Local)"
+                    : "Eaglercraft 1.8.8 (Hosted)"
             );
 
 
             loadGame(
-                EaglerCraftURL
+                isLocal
+                    ? EaglerCraftLocalURL
+                    : EaglerCraftURL
             );
 
         }
@@ -876,6 +982,9 @@ if (error) {
                 button
             );
 
+            document.getElementById(
+                "classicClientOptions"
+            ).hidden = true;
 
             setStatus(
                 version.version_name
@@ -1389,6 +1498,35 @@ if (error) {
 
             </div>
 
+            <div
+                class="classic-client-options"
+                id="classicClientOptions"
+                role="group"
+                aria-label="Choose Eaglercraft 1.8.8 client"
+            >
+                <span class="classic-client-label">
+                    1.8.8 client:
+                </span>
+
+                <button
+                    class="classic-client-button active"
+                    id="hostedEaglercraftClient"
+                    type="button"
+                    aria-pressed="true"
+                    onclick="selectClassicClient('hosted', this)"
+                >
+                    Hosted iframe
+                </button>
+
+                <button
+                    class="classic-client-button"
+                    type="button"
+                    aria-pressed="false"
+                    onclick="selectClassicClient('local', this)"
+                >
+                    Local EaglercraftX
+                </button>
+            </div>
 
             <div
                 class="version-status"
