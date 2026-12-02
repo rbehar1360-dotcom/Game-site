@@ -75,24 +75,11 @@
 
                             <button
                                 type="button"
-                                id="imageButton"
-                            >
-                                ▧ Image
-                            </button>
-
-                            <button
-                                type="button"
                                 id="gifButton"
                             >
                                 GIF
                             </button>
 
-                            <input
-                                type="file"
-                                id="imageInput"
-                                accept="image/png,image/jpeg,image/gif,image/webp"
-                                hidden
-                            >
                         </div>
 
                         <button
@@ -160,7 +147,6 @@
         const list = $("commentsList");
         const input = $("commentInput");
         const postButton = $("postCommentButton");
-        const imageInput = $("imageInput");
         const preview = $("mediaPreview");
         const extras = $("composerExtras");
 
@@ -169,7 +155,6 @@
         let reactions = [];
         let savedGifs = [];
 
-        let selectedImage = null;
         let selectedGif = "";
         let replyTo = null;
         let channel = null;
@@ -285,28 +270,6 @@
 
         function setComposerMedia() {
             preview.replaceChildren();
-
-            if (selectedImage) {
-                const item = document.createElement("div");
-                item.className = "media-preview-item";
-
-                const image = document.createElement("img");
-                image.src = URL.createObjectURL(selectedImage);
-                image.alt = "Image preview";
-
-                const remove = document.createElement("button");
-                remove.type = "button";
-                remove.textContent = "×";
-
-                remove.onclick = () => {
-                    selectedImage = null;
-                    imageInput.value = "";
-                    setComposerMedia();
-                };
-
-                item.append(image, remove);
-                preview.appendChild(item);
-            }
 
             if (selectedGif) {
                 const item = document.createElement("div");
@@ -469,8 +432,6 @@
             }
 
             selectedGif = cleanUrl;
-            selectedImage = null;
-            imageInput.value = "";
 
             setComposerMedia();
             closeExtras();
@@ -653,8 +614,6 @@
                     await saveGif(url);
 
                     selectedGif = url;
-                    selectedImage = null;
-                    imageInput.value = "";
 
                     setComposerMedia();
                     closeExtras();
@@ -669,59 +628,6 @@
                 urlInput,
                 addButton
             );
-        }
-
-        async function uploadImage(file) {
-            if (!currentUser) {
-                throw new Error(
-                    "Log in to upload images."
-                );
-            }
-
-            if (!file.type.startsWith("image/")) {
-                throw new Error(
-                    "Choose an image file."
-                );
-            }
-
-            if (file.size > 5 * 1024 * 1024) {
-                throw new Error(
-                    "Images must be 5 MB or smaller."
-                );
-            }
-
-            const extension = {
-                "image/jpeg": "jpg",
-                "image/png": "png",
-                "image/gif": "gif",
-                "image/webp": "webp"
-            }[file.type];
-
-            if (!extension) {
-                throw new Error(
-                    "That image format is not supported."
-                );
-            }
-
-            const path =
-                `${currentUser.id}/${crypto.randomUUID()}.${extension}`;
-
-            const { error } =
-                await supabase.storage
-                    .from("comment-media")
-                    .upload(path, file, {
-                        contentType: file.type,
-                        upsert: false
-                    });
-
-            if (error) throw error;
-
-            const { data } =
-                supabase.storage
-                    .from("comment-media")
-                    .getPublicUrl(path);
-
-            return data.publicUrl;
         }
 
         function reactionSummary(commentId) {
@@ -895,31 +801,6 @@
             }
 
             item.append(header, body);
-
-            if (
-                !comment.deleted_at &&
-                comment.image_url
-            ) {
-                const url =
-                    escapeUrl(
-                        comment.image_url
-                    );
-
-                if (url) {
-                    const image =
-                        document.createElement("img");
-
-                    image.className =
-                        "comment-media";
-
-                    image.src = url;
-                    image.alt =
-                        "Comment attachment";
-                    image.loading = "lazy";
-
-                    item.appendChild(image);
-                }
-            }
 
             if (
                 !comment.deleted_at &&
@@ -1208,7 +1089,9 @@
             const { data, error } =
                 await supabase
                     .from("game_comments")
-                    .select("*")
+                    .select(
+                        "id, user_id, username, comment, parent_id, gif_url, created_at, edited_at, deleted_at"
+                    )
                     .eq("game_id", gameId)
                     .order("created_at", {
                         ascending: false
@@ -1270,7 +1153,6 @@
 
             if (
                 !text &&
-                !selectedImage &&
                 !selectedGif
             ) {
                 showMessage(
@@ -1291,15 +1173,6 @@
                 replyTo;
 
             try {
-                let imageUrl = null;
-
-                if (selectedImage) {
-                    imageUrl =
-                        await uploadImage(
-                            selectedImage
-                        );
-                }
-
                 const { data, error } =
                     await supabase
                         .from("game_comments")
@@ -1316,13 +1189,13 @@
                                 replyParent
                                     ? replyParent.id
                                     : null,
-                            image_url:
-                                imageUrl,
                             gif_url:
                                 selectedGif ||
                                 null
                         })
-                        .select()
+                        .select(
+                            "id, user_id, username, comment, parent_id, gif_url, created_at, edited_at, deleted_at"
+                        )
                         .single();
 
                 if (error) {
@@ -1347,11 +1220,8 @@
                     new Event("input")
                 );
 
-                selectedImage = null;
                 selectedGif = "";
                 replyTo = null;
-
-                imageInput.value = "";
 
                 input.placeholder =
                     "What's on your mind?";
@@ -1384,9 +1254,6 @@
         $("emojiButton").onclick =
             showEmojiPicker;
 
-        $("imageButton").onclick =
-            () => imageInput.click();
-
         $("gifButton").onclick =
             showGifPicker;
 
@@ -1395,21 +1262,6 @@
 
         $("commentSort").onchange =
             renderComments;
-
-        imageInput.addEventListener(
-            "change",
-            () => {
-                const file =
-                    imageInput.files?.[0];
-
-                if (!file) return;
-
-                selectedImage = file;
-                selectedGif = "";
-
-                setComposerMedia();
-            }
-        );
 
         input.addEventListener(
             "input",
