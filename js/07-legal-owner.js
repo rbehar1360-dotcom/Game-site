@@ -357,6 +357,12 @@ const ownerSuggestionsList =
 const ownerIssueReportsList =
     document.getElementById("ownerIssueReportsList");
 
+const ownerSuggestionsSort =
+    document.getElementById("ownerSuggestionsSort");
+
+const ownerIssueReportsSort =
+    document.getElementById("ownerIssueReportsSort");
+
 const moderatorSuggestionsList =
     document.getElementById("moderatorSuggestionsList");
 
@@ -824,6 +830,8 @@ async function loadOwnerSuggestions() {
         return;
     }
 
+    await loadOwnerSubmissionRanks();
+
     const { data, error } = await supabaseClient
         .rpc("admin_list_approved_game_suggestions");
 
@@ -862,6 +870,8 @@ async function loadOwnerIssueReports() {
         return;
     }
 
+    await loadOwnerSubmissionRanks();
+
     const { data, error } = await supabaseClient.rpc(
         "admin_list_forwarded_game_issue_reports"
     );
@@ -882,21 +892,7 @@ async function loadOwnerIssueReports() {
     }
 
     ownerIssueReports = data;
-    renderGameIssueReports(ownerIssueReportsList, ownerIssueReports, "owner");
-
-    if (ownerIssueReports.some(report => !report.id)) {
-        ownerIssueReportsList.querySelectorAll(".owner-suggestion-card").forEach((card, index) => {
-            if (ownerIssueReports[index] && !ownerIssueReports[index].id) {
-                card.querySelectorAll("button").forEach(button => {
-                    button.disabled = true;
-                });
-                const missingId = document.createElement("p");
-                missingId.className = "owner-error";
-                missingId.textContent = "This report is missing its ID and cannot be deleted.";
-                card.appendChild(missingId);
-            }
-        });
-    }
+    renderOwnerIssueReports();
 }
 
 async function loadOwnerCoinsHistory() {
@@ -1264,7 +1260,12 @@ function renderOwnerSuggestions() {
         ])
     );
 
-    ownerSuggestions.forEach(suggestion => {
+    const sortedSuggestions = sortOwnerPanelSubmissions(
+        ownerSuggestions,
+        ownerSuggestionsSort?.value
+    );
+
+    sortedSuggestions.forEach(suggestion => {
         const card = createSuggestionCard(
             suggestion,
             usernamesById.get(String(suggestion.user_id)) || "Unknown user",
@@ -1281,6 +1282,68 @@ function renderOwnerSuggestions() {
         }
         ownerSuggestionsList.appendChild(card);
     });
+}
+
+async function loadOwnerSubmissionRanks() {
+    try {
+        await ensureUserRanksLoaded();
+    } catch (error) {
+        console.error(
+            "Could not load user ranks. Apply sql/migrations/20261108_user_ranks.sql in Supabase:",
+            error
+        );
+        showOwnerNotification(
+            "Could not load ranks. Rank sorting may be incomplete; apply the user-ranks SQL migration in Supabase.",
+            "error"
+        );
+    }
+}
+
+function sortOwnerPanelSubmissions(items, sortOrder = "recent") {
+    const getRankPriority = userId => {
+        const rank = getCachedUserRank(userId);
+        if (rank === "OWNER") {
+            return 2;
+        }
+        return rank === "MODERATOR" ? 1 : 0;
+    };
+
+    const getTimestamp = item => {
+        const timestamp = Date.parse(item.created_at || "");
+        return Number.isFinite(timestamp) ? timestamp : null;
+    };
+
+    return items
+        .map((item, index) => ({
+            item,
+            index,
+            rank: getRankPriority(item.user_id),
+            timestamp: getTimestamp(item)
+        }))
+        .sort((left, right) => {
+            if (sortOrder === "rank" && left.rank !== right.rank) {
+                return right.rank - left.rank;
+            }
+
+            if (left.timestamp === null && right.timestamp !== null) {
+                return 1;
+            }
+            if (left.timestamp !== null && right.timestamp === null) {
+                return -1;
+            }
+
+            if (left.timestamp !== null && right.timestamp !== null) {
+                const dateDifference = sortOrder === "oldest"
+                    ? left.timestamp - right.timestamp
+                    : right.timestamp - left.timestamp;
+                if (dateDifference !== 0) {
+                    return dateDifference;
+                }
+            }
+
+            return left.index - right.index;
+        })
+        .map(({ item }) => item);
 }
 
 function isModeratorOwnSubmission(item, currentUserId) {
@@ -1558,6 +1621,36 @@ function renderGameIssueReports(list, reports, includeActions, currentUserId = n
 
     reports.forEach(report => {
         list.appendChild(createGameIssueReportCard(report, includeActions, currentUserId));
+    });
+}
+
+function renderOwnerIssueReports() {
+    if (!ownerIssueReportsList) {
+        return;
+    }
+
+    const sortedReports = sortOwnerPanelSubmissions(
+        ownerIssueReports,
+        ownerIssueReportsSort?.value
+    );
+    renderGameIssueReports(ownerIssueReportsList, sortedReports, "owner");
+
+    sortedReports.forEach((report, index) => {
+        if (report.id) {
+            return;
+        }
+
+        const card = ownerIssueReportsList.querySelectorAll(".owner-suggestion-card")[index];
+        if (!card) {
+            return;
+        }
+        card.querySelectorAll("button").forEach(button => {
+            button.disabled = true;
+        });
+        const missingId = document.createElement("p");
+        missingId.className = "owner-error";
+        missingId.textContent = "This report is missing its ID and cannot be deleted.";
+        card.appendChild(missingId);
     });
 }
 
@@ -2584,6 +2677,13 @@ if (refreshOwnerModeratorStats) {
     );
 });
 
+if (ownerSuggestionsSort) {
+    ownerSuggestionsSort.addEventListener("change", renderOwnerSuggestions);
+}
+
+if (ownerIssueReportsSort) {
+    ownerIssueReportsSort.addEventListener("change", renderOwnerIssueReports);
+}
 
 // =========================================
 // CLOSE OWNER PANEL

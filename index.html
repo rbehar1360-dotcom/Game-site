@@ -301,7 +301,15 @@
     >
       <div class="owner-suggestions-toolbar">
         <p>Suggestions approved by moderators and ready for you to add.</p>
-        <button id="refreshOwnerSuggestions" type="button">↻ Refresh</button>
+        <div class="owner-suggestions-controls">
+          <label class="owner-suggestions-sort-label" for="ownerSuggestionsSort">Sort:</label>
+          <select id="ownerSuggestionsSort" aria-label="Sort suggestions">
+            <option value="recent">Most recent</option>
+            <option value="oldest">Oldest</option>
+            <option value="rank">Highest rank</option>
+          </select>
+          <button id="refreshOwnerSuggestions" type="button">↻ Refresh</button>
+        </div>
       </div>
       <div id="ownerSuggestionsList" class="owner-suggestions-list" aria-live="polite">
         <p class="owner-loading">Open this tab to load suggestions.</p>
@@ -317,7 +325,15 @@
     >
       <div class="owner-suggestions-toolbar">
         <p>Reports forwarded by moderators for your review.</p>
-        <button id="refreshOwnerIssueReports" type="button">↻ Refresh</button>
+        <div class="owner-suggestions-controls">
+          <label class="owner-suggestions-sort-label" for="ownerIssueReportsSort">Sort:</label>
+          <select id="ownerIssueReportsSort" aria-label="Sort problem reports">
+            <option value="recent">Most recent</option>
+            <option value="oldest">Oldest</option>
+            <option value="rank">Highest rank</option>
+          </select>
+          <button id="refreshOwnerIssueReports" type="button">↻ Refresh</button>
+        </div>
       </div>
       <div id="ownerIssueReportsList" class="owner-suggestions-list" aria-live="polite">
         <p class="owner-loading">Open this tab to load problem reports.</p>
