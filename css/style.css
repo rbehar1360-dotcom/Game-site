@@ -4345,6 +4345,17 @@ z-index: 1000;
     opacity: 0.72;
 }
 
+.owner-suggestions-count {
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 .owner-suggestions-controls select {
     min-width: 140px;
     padding: 10px 12px;

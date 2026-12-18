@@ -301,6 +301,7 @@
     >
       <div class="owner-suggestions-toolbar">
         <p>Suggestions approved by moderators and ready for you to add.</p>
+        <span id="ownerSuggestionsCount" class="owner-suggestions-count" role="status" aria-live="polite">—</span>
         <div class="owner-suggestions-controls">
           <label class="owner-suggestions-sort-label" for="ownerSuggestionsSort">Sort:</label>
           <select id="ownerSuggestionsSort" aria-label="Sort suggestions">
@@ -325,6 +326,7 @@
     >
       <div class="owner-suggestions-toolbar">
         <p>Reports forwarded by moderators for your review.</p>
+        <span id="ownerIssueReportsCount" class="owner-suggestions-count" role="status" aria-live="polite">—</span>
         <div class="owner-suggestions-controls">
           <label class="owner-suggestions-sort-label" for="ownerIssueReportsSort">Sort:</label>
           <select id="ownerIssueReportsSort" aria-label="Sort problem reports">
@@ -445,6 +447,7 @@
     >
       <div class="owner-suggestions-toolbar">
         <p>Approve suggestions to send them to the owner, or delete spam.</p>
+        <span id="moderatorSuggestionsCount" class="owner-suggestions-count" role="status" aria-live="polite">—</span>
         <button id="refreshModeratorSuggestions" type="button">↻ Refresh</button>
       </div>
       <div id="moderatorSuggestionsList" class="owner-suggestions-list" aria-live="polite">
@@ -460,6 +463,7 @@
     >
       <div class="owner-suggestions-toolbar">
         <p>Forward game problem reports to the owner, or delete spam.</p>
+        <span id="moderatorIssueReportsCount" class="owner-suggestions-count" role="status" aria-live="polite">—</span>
         <button id="refreshModeratorIssueReports" type="button">↻ Refresh</button>
       </div>
       <div id="moderatorIssueReportsList" class="owner-suggestions-list" aria-live="polite">

@@ -363,11 +363,23 @@ const ownerSuggestionsSort =
 const ownerIssueReportsSort =
     document.getElementById("ownerIssueReportsSort");
 
+const ownerSuggestionsCount =
+    document.getElementById("ownerSuggestionsCount");
+
+const ownerIssueReportsCount =
+    document.getElementById("ownerIssueReportsCount");
+
 const moderatorSuggestionsList =
     document.getElementById("moderatorSuggestionsList");
 
 const moderatorIssueReportsList =
     document.getElementById("moderatorIssueReportsList");
+
+const moderatorSuggestionsCount =
+    document.getElementById("moderatorSuggestionsCount");
+
+const moderatorIssueReportsCount =
+    document.getElementById("moderatorIssueReportsCount");
 
 const refreshOwnerSuggestions =
     document.getElementById("refreshOwnerSuggestions");
@@ -820,6 +832,7 @@ async function loadOwnerSuggestions() {
     ownerSuggestionsList.innerHTML = `
         <p class="owner-loading">Loading suggestions...</p>
     `;
+    updateSubmissionCount(ownerSuggestionsCount, null, "suggestion");
 
     const isAdmin = await checkAdmin();
 
@@ -863,6 +876,7 @@ async function loadOwnerIssueReports() {
 
     ownerIssueReportsList.innerHTML =
         '<p class="owner-loading">Loading problem reports...</p>';
+    updateSubmissionCount(ownerIssueReportsCount, null, "problem report");
 
     if (!await checkAdmin()) {
         ownerIssueReportsList.innerHTML =
@@ -1244,6 +1258,11 @@ function renderOwnerSuggestions() {
     }
 
     ownerSuggestionsList.replaceChildren();
+    updateSubmissionCount(
+        ownerSuggestionsCount,
+        ownerSuggestions.length,
+        "suggestion"
+    );
 
     if (ownerSuggestions.length === 0) {
         const emptyMessage = document.createElement("p");
@@ -1344,6 +1363,45 @@ function sortOwnerPanelSubmissions(items, sortOrder = "recent") {
             return left.index - right.index;
         })
         .map(({ item }) => item);
+}
+
+function updateSubmissionCount(element, count, singularLabel) {
+    if (!element) {
+        return;
+    }
+
+    element.textContent = Number.isInteger(count)
+        ? `${count} ${singularLabel}${count === 1 ? "" : "s"}`
+        : "—";
+}
+
+function removeDeletedSubmission(
+    items,
+    id,
+    button,
+    list,
+    countElement,
+    singularLabel,
+    emptyMessage
+) {
+    const itemIndex = items.findIndex(item => String(item.id) === String(id));
+    if (itemIndex !== -1) {
+        items.splice(itemIndex, 1);
+    }
+
+    const card = button?.closest(".owner-suggestion-card");
+    if (card && list.contains(card)) {
+        card.remove();
+    }
+
+    updateSubmissionCount(countElement, items.length, singularLabel);
+
+    if (items.length === 0) {
+        const message = document.createElement("p");
+        message.className = "owner-loading";
+        message.textContent = emptyMessage;
+        list.replaceChildren(message);
+    }
 }
 
 function isModeratorOwnSubmission(item, currentUserId) {
@@ -1465,6 +1523,7 @@ async function loadModeratorSuggestions() {
 
     moderatorSuggestionsList.innerHTML =
         '<p class="owner-loading">Loading suggestions...</p>';
+    updateSubmissionCount(moderatorSuggestionsCount, null, "suggestion");
 
     if (!await checkModeratorAccess()) {
         moderatorSuggestionsList.innerHTML =
@@ -1499,6 +1558,11 @@ async function loadModeratorSuggestions() {
     }
 
     moderatorSuggestions = data;
+    updateSubmissionCount(
+        moderatorSuggestionsCount,
+        moderatorSuggestions.length,
+        "suggestion"
+    );
     moderatorSuggestionsList.replaceChildren();
 
     if (moderatorSuggestions.length === 0) {
@@ -1538,10 +1602,6 @@ async function reviewGameSuggestion(suggestionId, action, ...buttons) {
         return;
     }
 
-    if (action === "delete" && !confirm("Permanently delete this suggestion?")) {
-        return;
-    }
-
     buttons.forEach(button => {
         button.disabled = true;
     });
@@ -1573,16 +1633,25 @@ async function reviewGameSuggestion(suggestionId, action, ...buttons) {
         action === "approve" ? "Suggestion sent to the owner." : "Suggestion deleted.",
         "success"
     );
-    await loadModeratorSuggestions();
+    if (action === "delete") {
+        const deleteButton = buttons.find(button => button.textContent.trim() === "Delete");
+        removeDeletedSubmission(
+            moderatorSuggestions,
+            suggestionId,
+            deleteButton,
+            moderatorSuggestionsList,
+            moderatorSuggestionsCount,
+            "suggestion",
+            "No suggestions need review."
+        );
+    } else {
+        await loadModeratorSuggestions();
+    }
 }
 
 async function deleteOwnerGameSuggestion(suggestionId, button) {
     if (!suggestionId || !await checkAdmin()) {
         showOwnerNotification("You do not have permission to delete suggestions.", "error");
-        return;
-    }
-
-    if (!confirm("Permanently delete this approved game suggestion?")) {
         return;
     }
 
@@ -1603,7 +1672,15 @@ async function deleteOwnerGameSuggestion(suggestionId, button) {
     }
 
     showOwnerNotification("Suggestion deleted.", "success");
-    await loadOwnerSuggestions();
+    removeDeletedSubmission(
+        ownerSuggestions,
+        suggestionId,
+        button,
+        ownerSuggestionsList,
+        ownerSuggestionsCount,
+        "suggestion",
+        "No game suggestions yet."
+    );
 }
 
 function renderGameIssueReports(list, reports, includeActions, currentUserId = null) {
@@ -1632,6 +1709,11 @@ function renderOwnerIssueReports() {
     const sortedReports = sortOwnerPanelSubmissions(
         ownerIssueReports,
         ownerIssueReportsSort?.value
+    );
+    updateSubmissionCount(
+        ownerIssueReportsCount,
+        ownerIssueReports.length,
+        "problem report"
     );
     renderGameIssueReports(ownerIssueReportsList, sortedReports, "owner");
 
@@ -1763,6 +1845,7 @@ async function loadModeratorIssueReports() {
 
     moderatorIssueReportsList.innerHTML =
         '<p class="owner-loading">Loading problem reports...</p>';
+    updateSubmissionCount(moderatorIssueReportsCount, null, "problem report");
 
     if (!await checkModeratorAccess()) {
         moderatorIssueReportsList.innerHTML =
@@ -1797,6 +1880,11 @@ async function loadModeratorIssueReports() {
     }
 
     moderatorIssueReports = data;
+    updateSubmissionCount(
+        moderatorIssueReportsCount,
+        moderatorIssueReports.length,
+        "problem report"
+    );
     renderGameIssueReports(
         moderatorIssueReportsList,
         moderatorIssueReports,
@@ -1824,10 +1912,6 @@ async function loadModeratorIssueReports() {
 async function reviewGameIssueReport(reportId, action, ...buttons) {
     if (!reportId || !await checkModeratorAccess()) {
         showOwnerNotification("You do not have permission to review problem reports.", "error");
-        return;
-    }
-
-    if (action === "delete" && !confirm("Permanently delete this problem report?")) {
         return;
     }
 
@@ -1859,16 +1943,25 @@ async function reviewGameIssueReport(reportId, action, ...buttons) {
         action === "forward" ? "Problem report sent to the owner." : "Problem report deleted.",
         "success"
     );
-    await loadModeratorIssueReports();
+    if (action === "delete") {
+        const deleteButton = buttons.find(button => button.textContent.trim() === "Delete");
+        removeDeletedSubmission(
+            moderatorIssueReports,
+            reportId,
+            deleteButton,
+            moderatorIssueReportsList,
+            moderatorIssueReportsCount,
+            "problem report",
+            "No problem reports need review."
+        );
+    } else {
+        await loadModeratorIssueReports();
+    }
 }
 
 async function deleteOwnerGameIssueReport(reportId, button) {
     if (!reportId || !await checkAdmin()) {
         showOwnerNotification("You do not have permission to delete problem reports.", "error");
-        return;
-    }
-
-    if (!confirm("Permanently delete this forwarded problem report?")) {
         return;
     }
 
@@ -1889,7 +1982,15 @@ async function deleteOwnerGameIssueReport(reportId, button) {
     }
 
     showOwnerNotification("Problem report deleted.", "success");
-    await loadOwnerIssueReports();
+    removeDeletedSubmission(
+        ownerIssueReports,
+        reportId,
+        button,
+        ownerIssueReportsList,
+        ownerIssueReportsCount,
+        "problem report",
+        "No problem reports have been forwarded to the owner."
+    );
 }
 
 
