@@ -708,7 +708,7 @@
 
         <div class="game-playtime-total">
 
-            <div class="game-playtime-total-label">
+            <div id="gamePlaytimeTotalLabel" class="game-playtime-total-label">
                 Total Playtime
             </div>
 
@@ -755,6 +755,13 @@
 
 </div>
 
+<div class="leaderboard-period-filter">
+  <label for="leaderboardPeriod">Time period</label>
+  <select id="leaderboardPeriod">
+    <option value="all_time">All time</option>
+    <option value="today">Today (UTC)</option>
+  </select>
+</div>
 
 <!-- USER GAME FILTER -->
 
@@ -4076,16 +4083,331 @@
     </div>
 
   </div>
+  <div class="game-wrapper" data-game-id="BazookaBoy">
+    <a href="games/BazookaBoy.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/BazookaBoy.jpg" alt="Bazooka Boy game thumbnail" loading="lazy">
+        <div class="title">Bazooka Boy</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Bazooka Boy to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
 
-  
-  
-  
-  
+  </div>
+  <div class="game-wrapper" data-game-id="BridgeRace">
+    <a href="games/BridgeRace.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/BridgeRace.avif" alt="Bridge Race game thumbnail" loading="lazy">
+        <div class="title">Bridge Race</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Bridge Race to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
 
+  </div>
+  <div class="game-wrapper" data-game-id="CannonBalls3D">
+    <a href="games/CannonBalls3D.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/CannonBalls3D.jpg" alt="Cannon Balls 3D game thumbnail" loading="lazy">
+        <div class="title">Cannon Balls 3D</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Cannon Balls 3D to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
 
+  </div>
+  <div class="game-wrapper" data-game-id="BasketBattle">
+    <a href="games/BasketBattle.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/BasketBattle.jpg" alt="Basket Battle game thumbnail" loading="lazy">
+        <div class="title">Basket Battle</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Basket Battle to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
 
-  
-  
+  </div>
+  <div class="game-wrapper" data-game-id="COD4">
+    <a href="games/COD4.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/COD4.jpg" alt="Call of Duty 4: Modern Warfare game thumbnail" loading="lazy">
+        <div class="title">Call of Duty 4: Modern Warfare</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Call of Duty 4: Modern Warfare to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="CODBlackOps">
+    <a href="games/CODBlackOps.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/CODBlackOps.jpg" alt="Call of Duty: Black Ops game thumbnail" loading="lazy">
+        <div class="title">Call of Duty: Black Ops</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Call of Duty: Black Ops to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="CODdefiance">
+    <a href="games/CODdefiance.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/CODDefiance.jpg" alt="Call of Duty: Defiance game thumbnail" loading="lazy">
+        <div class="title">Call of Duty: Defiance</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Call of Duty: Defiance to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="CODMW">
+    <a href="games/CODMW.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/COD4Mobilized.jpg" alt="Call of Duty: Modern Warfare Mobilized game thumbnail" loading="lazy">
+        <div class="title">Call of Duty: Modern Warfare Mobilized</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Call of Duty: Modern Warfare Mobilized to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="CODWAW">
+    <a href="games/CODWAW.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/CODWAW.jpg" alt="Call of Duty: World at War game thumbnail" loading="lazy">
+        <div class="title">Call of Duty: World at War</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Call of Duty: World at War to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="Fallout">
+    <a href="games/Fallout.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/Fallout.jpg" alt="Fallout game thumbnail" loading="lazy">
+        <div class="title">Fallout</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Fallout to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="FNAFUCN">
+    <a href="games/FNAFUCN.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/FNAFUCN.jpg" alt="Five Nights at Freddy's: Ultimate Custom Night game thumbnail" loading="lazy">
+        <div class="title">Five Nights at Freddy's: Ultimate Custom Night</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Five Nights at Freddy's: Ultimate Custom Night to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="GTA2">
+    <a href="games/GTA2.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/GTA2.jpg" alt="GTA 2 game thumbnail" loading="lazy">
+        <div class="title">GTA 2</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add GTA 2 to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="GTA3">
+    <a href="games/GTA3.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/GTA3.jpg" alt="GTA 3 game thumbnail" loading="lazy">
+        <div class="title">GTA 3</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add GTA 3 to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="GTAChina">
+    <a href="games/GTAChina.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/GTAChina.jpg" alt="GTA China game thumbnail" loading="lazy">
+        <div class="title">GTA China</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add GTA China to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="GunSpin">
+    <a href="games/GunSpin.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/GunSpin.png" alt="Gun Spin game thumbnail" loading="lazy">
+        <div class="title">Gun Spin</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Gun Spin to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="IronSnout">
+    <a href="games/IronSnout.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/IronSnout.png" alt="Iron Snout game thumbnail" loading="lazy">
+        <div class="title">Iron Snout</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Iron Snout to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="MetalGearSolid">
+    <a href="games/MetalGearSolid.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/MetalGearSolid.jpg" alt="Metal Gear Solid game thumbnail" loading="lazy">
+        <div class="title">Metal Gear Solid</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Metal Gear Solid to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="SuperMarioSunshine">
+    <a href="games/SuperMarioSunshine.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/SuperMarioSunshine.jpg" alt="Super Mario Sunshine game thumbnail" loading="lazy">
+        <div class="title">Super Mario Sunshine</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Super Mario Sunshine to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="MagicTiles3">
+    <a href="games/MagicTiles3.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/MagicTiles3.png" alt="Magic Tiles 3 game thumbnail" loading="lazy">
+        <div class="title">Magic Tiles 3</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Magic Tiles 3 to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="MinecraftStoryMode">
+    <a href="games/MinecraftStoryMode.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/MinecraftStoryMode.jpg" alt="Minecraft Story Mode game thumbnail" loading="lazy">
+        <div class="title">Minecraft Story Mode</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Minecraft Story Mode to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="SliceItAll">
+    <a href="games/SliceItAll.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/SliceItAll.jpg" alt="Slice It All game thumbnail" loading="lazy">
+        <div class="title">Slice It All</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Slice It All to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="StickmanAndGuns">
+    <a href="games/StickmanAndGuns.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/StickmanAndGuns.avif" alt="Stickman and Guns game thumbnail" loading="lazy">
+        <div class="title">Stickman and Guns</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Stickman and Guns to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="TinyFishing">
+    <a href="games/TinyFishing.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/TinyFishing.jpg" alt="Tiny Fishing game thumbnail" loading="lazy">
+        <div class="title">Tiny Fishing</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Tiny Fishing to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="TombOfTheMask">
+    <a href="games/TombOfTheMask.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/TombOfTheMask.png" alt="Tomb of the Mask game thumbnail" loading="lazy">
+        <div class="title">Tomb of the Mask</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Tomb of the Mask to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
+  <div class="game-wrapper" data-game-id="Uno">
+    <a href="games/Uno.html" class="game-link">
+      <div class="game-card">
+        <img class="icon" src="Game Images/Uno.png" alt="Uno game thumbnail" loading="lazy">
+        <div class="title">Uno</div>
+      </div>
+    </a>
+    <div class="game-actions">
+      <button class="favorite-button" aria-label="Add Uno to favorites">☆</button>
+      <button class="like-button">❤️ <span class="like-count">0</span></button>
+    </div>
+
+  </div>
 
 </div>
 

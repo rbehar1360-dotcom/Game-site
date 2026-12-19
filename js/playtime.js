@@ -175,6 +175,31 @@
   "Tetris.html": "Tetris",
   "TwerkRace3D.html": "TwerkRace3D",
   "WebFishing.html": "WebFishing",
+  "BazookaBoy.html": "BazookaBoy",
+  "BridgeRace.html": "BridgeRace",
+  "CannonBalls3D.html": "CannonBalls3D",
+  "BasketBattle.html": "BasketBattle",
+  "COD4.html": "COD4",
+  "CODBlackOps.html": "CODBlackOps",
+  "CODdefiance.html": "CODdefiance",
+  "CODMW.html": "CODMW",
+  "CODWAW.html": "CODWAW",
+  "Fallout.html": "Fallout",
+  "FNAFUCN.html": "FNAFUCN",
+  "GTA2.html": "GTA2",
+  "GTA3.html": "GTA3",
+  "GTAChina.html": "GTAChina",
+  "GunSpin.html": "GunSpin",
+  "IronSnout.html": "IronSnout",
+  "MetalGearSolid.html": "MetalGearSolid",
+  "SuperMarioSunshine.html": "SuperMarioSunshine",
+  "MagicTiles3.html": "MagicTiles3",
+  "MinecraftStoryMode.html": "MinecraftStoryMode",
+  "SliceItAll.html": "SliceItAll",
+  "StickmanAndGuns.html": "StickmanAndGuns",
+  "TinyFishing.html": "TinyFishing",
+  "TombOfTheMask.html": "TombOfTheMask",
+  "Uno.html": "Uno",
   "ChessEngine.html": "chess",
   "OldSlimeRancher.html": "slime-rancher"
 };
@@ -723,7 +748,7 @@
             }
 
             // Execute RPC call
-            const { error: rpcError } = await supabase.rpc("add_game_playtime", {
+            const { error: rpcError } = await supabase.rpc("add_game_playtime_with_daily", {
                 p_game_id: gameId,
                 p_seconds: seconds
             });

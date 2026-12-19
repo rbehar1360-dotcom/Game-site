@@ -16,6 +16,9 @@ const leaderboardList =
 const leaderboardGame =
     document.getElementById("leaderboardGame");
 
+const leaderboardPeriod =
+    document.getElementById("leaderboardPeriod");
+
 const leaderboardUsersTab =
     document.getElementById("leaderboardUsersTab");
 
@@ -40,12 +43,36 @@ const gamePlaytimeDescription =
 const gamePlaytimeTotal =
     document.getElementById("gamePlaytimeTotal");
 
+const gamePlaytimeTotalLabel =
+    document.getElementById("gamePlaytimeTotalLabel");
+
 const gamePlaytimeList =
     document.getElementById("gamePlaytimeList");
 
 let currentLeaderboardMode = "users";
 
 let leaderboardGameNames = {};
+
+function updateLeaderboardDescription() {
+    if (!leaderboardDescription) {
+        return;
+    }
+
+    const isDaily =
+        leaderboardPeriod &&
+        leaderboardPeriod.value === "today";
+
+    if (currentLeaderboardMode === "games") {
+        leaderboardDescription.textContent = isDaily
+            ? "Which games have been played the most today (UTC)?"
+            : "Which games have been played the most?";
+        return;
+    }
+
+    leaderboardDescription.textContent = isDaily
+        ? "Who has spent the most time gaming today (UTC)?"
+        : "Who has spent the most time gaming?";
+}
 
 
 // =========================================
@@ -259,9 +286,15 @@ async function loadUserLeaderboard() {
     const gameId =
         leaderboardGame.value || null;
 
+    const isDaily =
+        leaderboardPeriod &&
+        leaderboardPeriod.value === "today";
+
     const result =
         await supabaseClient.rpc(
-            "get_playtime_leaderboard",
+            isDaily
+                ? "get_daily_playtime_leaderboard"
+                : "get_playtime_leaderboard",
             {
                 p_game_id: gameId,
                 p_limit: 50
@@ -459,9 +492,15 @@ async function loadGameLeaderboard() {
     leaderboardList.innerHTML =
         '<div class="leaderboard-loading">Loading game leaderboard...</div>';
 
+    const isDaily =
+        leaderboardPeriod &&
+        leaderboardPeriod.value === "today";
+
     const result =
         await supabaseClient.rpc(
-            "get_game_playtime_leaderboard",
+            isDaily
+                ? "get_daily_game_playtime_leaderboard"
+                : "get_game_playtime_leaderboard",
             {
                 p_limit: 1000
             }
@@ -543,7 +582,9 @@ async function loadGameLeaderboard() {
                         totalPlaytime
                     ) +
                 '</strong>' +
-                '<span>Total Playtime</span>' +
+                '<span>' +
+                    (isDaily ? "Today's Playtime" : "Total Playtime") +
+                '</span>' +
             '</div>' +
         '</div>';
 
@@ -703,7 +744,16 @@ async function openGamePlaytime(gameId) {
         "🎮 " + gameName;
 
     gamePlaytimeDescription.textContent =
-        "Player contributions";
+        leaderboardPeriod && leaderboardPeriod.value === "today"
+            ? "Player contributions today (UTC)"
+            : "Player contributions";
+
+    if (gamePlaytimeTotalLabel) {
+        gamePlaytimeTotalLabel.textContent =
+            leaderboardPeriod && leaderboardPeriod.value === "today"
+                ? "Today's Playtime"
+                : "Total Playtime";
+    }
 
     gamePlaytimeTotal.textContent =
         "Loading...";
@@ -716,9 +766,15 @@ async function openGamePlaytime(gameId) {
     );
 
 
+    const isDaily =
+        leaderboardPeriod &&
+        leaderboardPeriod.value === "today";
+
     const result =
         await supabaseClient.rpc(
-            "get_game_players_playtime",
+            isDaily
+                ? "get_daily_game_players_playtime"
+                : "get_game_players_playtime",
             {
                 p_game_id: gameId
             }
@@ -968,8 +1024,7 @@ if (leaderboardUsersTab) {
                 "active"
             );
 
-            leaderboardDescription.textContent =
-                "Who has spent the most time gaming?";
+            updateLeaderboardDescription();
 
             leaderboardGame.style.display =
                 "block";
@@ -1003,8 +1058,7 @@ if (leaderboardGamesTab) {
                 "active"
             );
 
-            leaderboardDescription.textContent =
-                "Which games have been played the most?";
+            updateLeaderboardDescription();
 
             leaderboardGame.style.display =
                 "none";
@@ -1049,6 +1103,8 @@ if (leaderboardButton) {
 
             currentLeaderboardMode =
                 "users";
+
+            updateLeaderboardDescription();
 
             leaderboardUsersTab.classList.add(
                 "active"
@@ -1227,6 +1283,21 @@ if (leaderboardGame) {
         }
     );
 
+}
+
+if (leaderboardPeriod) {
+    leaderboardPeriod.addEventListener(
+        "change",
+        async function() {
+            updateLeaderboardDescription();
+
+            if (currentLeaderboardMode === "games") {
+                await loadGameLeaderboard();
+            } else {
+                await loadUserLeaderboard();
+            }
+        }
+    );
 }
 document.addEventListener("DOMContentLoaded", () => {
       const suggestButton = document.getElementById("suggestButton");

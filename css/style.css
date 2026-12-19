@@ -7823,6 +7823,40 @@ z-index: 1000;
     color: var(--text);
 }
 
+.leaderboard-period-filter {
+    margin-bottom: 14px;
+}
+
+.leaderboard-period-filter label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#leaderboardPeriod {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: var(--header);
+    color: var(--text);
+    font-size: 15px;
+    cursor: pointer;
+    outline: none;
+}
+
+#leaderboardPeriod:focus {
+    box-shadow: 0 0 15px var(--glow);
+}
+
+#leaderboardPeriod option {
+    background: var(--header);
+    color: var(--text);
+}
+
 
 /* =========================================
    LEADERBOARD ROWS
