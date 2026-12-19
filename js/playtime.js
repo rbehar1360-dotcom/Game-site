@@ -175,9 +175,6 @@
   "Tetris.html": "Tetris",
   "TwerkRace3D.html": "TwerkRace3D",
   "WebFishing.html": "WebFishing",
-  "BazookaBoy.html": "BazookaBoy",
-  "BridgeRace.html": "BridgeRace",
-  "CannonBalls3D.html": "CannonBalls3D",
   "BasketBattle.html": "BasketBattle",
   "COD4.html": "COD4",
   "CODBlackOps.html": "CODBlackOps",
@@ -193,15 +190,18 @@
   "IronSnout.html": "IronSnout",
   "MetalGearSolid.html": "MetalGearSolid",
   "SuperMarioSunshine.html": "SuperMarioSunshine",
-  "MagicTiles3.html": "MagicTiles3",
-  "MinecraftStoryMode.html": "MinecraftStoryMode",
   "SliceItAll.html": "SliceItAll",
   "StickmanAndGuns.html": "StickmanAndGuns",
   "TinyFishing.html": "TinyFishing",
   "TombOfTheMask.html": "TombOfTheMask",
   "Uno.html": "Uno",
   "ChessEngine.html": "chess",
-  "OldSlimeRancher.html": "slime-rancher"
+  "OldSlimeRancher.html": "slime-rancher",
+  "DigOutofPrison.html": "DigOutofPrison",
+  "Granny2.html": "Granny2",
+  "Granny3.html": "Granny3",
+  "Granny.html": "Granny",
+  "GrowYourGarden.html": "GrowYourGarden"
 };
 
         const mappedFilename = Object.keys(gameMap).find(key =>
