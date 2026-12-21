@@ -201,7 +201,32 @@
   "Granny2.html": "Granny2",
   "Granny3.html": "Granny3",
   "Granny.html": "Granny",
-  "GrowYourGarden.html": "GrowYourGarden"
+  "GrowYourGarden.html": "GrowYourGarden",
+  "ADOFAI.html": "adofai",
+  "Pou.html": "pou",
+  "BasketBallSuperstars.html": "basketball-superstars",
+  "BobaSimulator.html": "boba-simulator",
+  "JustHitTheButton.html": "just-hit-the-button",
+  "LearnToFlyIdle.html": "learn-to-fly-idle",
+  "NoobMiner.html": "noob-miner",
+  "ObbyRainbowTower.html": "obby-rainbow-tower",
+  "SausageFlip.html": "sausage-flip",
+  "SliceMaster.html": "slice-master",
+  "TrollFaceQuest1.html": "troll-face-quest-1",
+  "TrollFaceQuest2.html": "troll-face-quest-2",
+  "TrollFaceQuest3.html": "troll-face-quest-3",
+  "TrollFaceQuest4.html": "troll-face-quest-4",
+  "TrollFaceQuest5.html": "troll-face-quest-5",
+  "TrollFaceQuest6.html": "troll-face-quest-6",
+  "TrollFaceQuest7.html": "troll-face-quest-7",
+  "Vex1.html": "vex-1",
+  "Vex2.html": "vex-2",
+  "Vex3.html": "vex-3",
+  "Vex4.html": "vex-4",
+  "Vex5.html": "vex-5",
+  "Vex6.html": "vex-6",
+  "Vex7.html": "vex-7",
+  "Vex8.html": "vex-8"
 };
 
         const mappedFilename = Object.keys(gameMap).find(key =>
