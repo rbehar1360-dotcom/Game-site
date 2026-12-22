@@ -257,7 +257,17 @@
   "ConnectFour.html": "connect-four",
   "ReactionTimeTest.html": "reaction-time-test",
   "SimonSays.html": "simon-says",
-  "WhackAMole.html": "whack-a-mole"
+  "WhackAMole.html": "whack-a-mole",
+  "Puzzle15.html": "15-puzzle",
+  "Asteroids.html": "asteroids",
+  "Frogger.html": "frogger",
+  "Helicopter.html": "helicopter",
+  "LightsOut.html": "lights-out",
+  "Mastermind.html": "mastermind",
+  "Nonogram.html": "nonogram",
+  "PianoTiles.html": "piano-tiles",
+  "Pong.html": "pong",
+  "SpaceInvaders.html": "space-invaders"
 };
 
         const mappedFilename = Object.keys(gameMap).find(key =>

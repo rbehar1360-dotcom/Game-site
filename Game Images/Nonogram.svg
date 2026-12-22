@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title description">
+  <title id="title">Nonogram</title>
+  <desc id="description">A solved pixel puzzle reveals a mint-green heart.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17243a"/><stop offset="1" stop-color="#101522"/></linearGradient></defs>
+  <rect width="640" height="400" rx="28" fill="url(#bg)"/>
+  <g fill="#69e0c0" stroke="#101522" stroke-width="5">
+    <rect x="250" y="58" width="42" height="42" rx="5"/><rect x="292" y="58" width="42" height="42" rx="5"/><rect x="376" y="58" width="42" height="42" rx="5"/>
+    <rect x="208" y="100" width="42" height="42" rx="5"/><rect x="250" y="100" width="42" height="42" rx="5"/><rect x="292" y="100" width="42" height="42" rx="5"/><rect x="334" y="100" width="42" height="42" rx="5"/><rect x="376" y="100" width="42" height="42" rx="5"/><rect x="418" y="100" width="42" height="42" rx="5"/>
+    <rect x="208" y="142" width="42" height="42" rx="5"/><rect x="250" y="142" width="42" height="42" rx="5"/><rect x="292" y="142" width="42" height="42" rx="5"/><rect x="334" y="142" width="42" height="42" rx="5"/><rect x="376" y="142" width="42" height="42" rx="5"/><rect x="418" y="142" width="42" height="42" rx="5"/>
+    <rect x="250" y="184" width="42" height="42" rx="5"/><rect x="292" y="184" width="42" height="42" rx="5"/><rect x="334" y="184" width="42" height="42" rx="5"/><rect x="376" y="184" width="42" height="42" rx="5"/>
+    <rect x="292" y="226" width="42" height="42" rx="5"/><rect x="334" y="226" width="42" height="42" rx="5"/>
+  </g>
+  <g fill="#34425a" stroke="#101522" stroke-width="5">
+    <rect x="208" y="58" width="42" height="42" rx="5"/><rect x="334" y="58" width="42" height="42" rx="5"/><rect x="418" y="58" width="42" height="42" rx="5"/>
+    <rect x="208" y="184" width="42" height="42" rx="5"/><rect x="418" y="184" width="42" height="42" rx="5"/>
+    <rect x="250" y="226" width="42" height="42" rx="5"/><rect x="376" y="226" width="42" height="42" rx="5"/>
+    <rect x="292" y="268" width="42" height="42" rx="5"/><rect x="334" y="268" width="42" height="42" rx="5"/>
+  </g>
+  <text x="320" y="366" fill="#f4f7ff" font-family="Arial,sans-serif" font-size="28" font-weight="800" letter-spacing="9" text-anchor="middle">NONOGRAM</text>
+</svg>

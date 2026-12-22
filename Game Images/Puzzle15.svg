@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title description">
+  <title id="title">15 Puzzle</title>
+  <desc id="description">Numbered tiles slide into place on a colorful puzzle board.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17243a"/><stop offset="1" stop-color="#101522"/></linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#68a0e8"/><stop offset="1" stop-color="#42648d"/></linearGradient>
+  </defs>
+  <rect width="640" height="400" rx="28" fill="url(#bg)"/>
+  <rect x="194" y="46" width="252" height="252" rx="22" fill="#1b263a" stroke="#34425a" stroke-width="3"/>
+  <g fill="url(#tile)" font-family="Arial,sans-serif" font-size="31" font-weight="800" text-anchor="middle">
+    <rect x="208" y="60" width="52" height="52" rx="9"/><text x="234" y="97" fill="white">1</text>
+    <rect x="268" y="60" width="52" height="52" rx="9"/><text x="294" y="97" fill="white">2</text>
+    <rect x="328" y="60" width="52" height="52" rx="9"/><text x="354" y="97" fill="white">3</text>
+    <rect x="388" y="60" width="52" height="52" rx="9"/><text x="414" y="97" fill="white">4</text>
+    <rect x="208" y="120" width="52" height="52" rx="9"/><text x="234" y="157" fill="white">5</text>
+    <rect x="268" y="120" width="52" height="52" rx="9"/><text x="294" y="157" fill="white">6</text>
+    <rect x="328" y="120" width="52" height="52" rx="9"/><text x="354" y="157" fill="white">7</text>
+    <rect x="388" y="120" width="52" height="52" rx="9"/><text x="414" y="157" fill="white">8</text>
+    <rect x="208" y="180" width="52" height="52" rx="9"/><text x="234" y="217" fill="white">9</text>
+    <rect x="268" y="180" width="52" height="52" rx="9"/><text x="294" y="217" fill="white">10</text>
+    <rect x="328" y="180" width="52" height="52" rx="9"/><text x="354" y="217" fill="white">11</text>
+    <rect x="388" y="180" width="52" height="52" rx="9"/><text x="414" y="217" fill="white">12</text>
+    <rect x="208" y="240" width="52" height="52" rx="9"/><text x="234" y="277" fill="white">13</text>
+    <rect x="268" y="240" width="52" height="52" rx="9"/><text x="294" y="277" fill="white">14</text>
+    <rect x="328" y="240" width="52" height="52" rx="9"/><text x="354" y="277" fill="white">15</text>
+  </g>
+  <rect x="388" y="240" width="52" height="52" rx="9" fill="#101522" stroke="#34425a"/>
+  <path d="m477 136 29 28-29 28m28-28h-48" fill="none" stroke="#69e0c0" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <text x="320" y="355" fill="#f4f7ff" font-family="Arial,sans-serif" font-size="24" font-weight="800" letter-spacing="5" text-anchor="middle">15 PUZZLE</text>
+</svg>
