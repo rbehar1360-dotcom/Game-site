@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101326">
+  <title>Random Number Generator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101326;
+      color: #f4f3ff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --muted: #a7a9c5;
+      --line: rgba(195, 190, 255, .15);
+      --panel: rgba(27, 30, 55, .88);
+      --purple: #a88bff;
+      --cyan: #66e4dc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(16px, 4vw, 42px);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(116, 87, 255, .24), transparent 40%),
+        radial-gradient(ellipse at 100% 80%, rgba(41, 195, 187, .13), transparent 38%),
+        #101326;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .app { width: min(1050px, 100%); margin: 0 auto; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .eyebrow { color: var(--cyan); font-size: .73rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .random-badge { display: inline-flex; align-items: center; gap: 7px; color: #c9c4e7; font-size: .76rem; }
+    .random-badge::before { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); content: ""; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.055em; line-height: 1.05; }
+    .intro { max-width: 580px; margin: 12px 0 28px; color: var(--muted); line-height: 1.55; }
+    .layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; }
+    .panel { min-width: 0; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: 20px; background: var(--panel); box-shadow: 0 18px 60px rgba(0, 0, 0, .2); }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 20px; font-size: 1.05rem; }
+    .panel-heading small { color: var(--muted); font-size: .75rem; font-weight: 500; }
+    .range-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-label { display: block; margin-bottom: 7px; color: #c8c7dd; font-size: .8rem; font-weight: 650; }
+    .number-input { width: 100%; min-width: 0; padding: 13px 12px; border: 1px solid var(--line); border-radius: 11px; outline: none; background: rgba(11, 13, 29, .72); color: #fff; transition: border-color .18s, box-shadow .18s; }
+    .number-input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(168, 139, 255, .15); }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0 20px; }
+    .preset, .subtle-button { padding: 8px 11px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255, 255, 255, .035); color: #d3d1e8; cursor: pointer; font-size: .77rem; transition: .18s ease; }
+    .preset:hover, .subtle-button:hover { border-color: rgba(168, 139, 255, .6); background: rgba(168, 139, 255, .12); }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 0; border-top: 1px solid var(--line); }
+    .toggle-copy strong, .toggle-copy span { display: block; }
+    .toggle-copy strong { font-size: .87rem; }
+    .toggle-copy span { margin-top: 4px; color: var(--muted); font-size: .74rem; }
+    .switch { position: relative; width: 44px; height: 25px; flex: 0 0 auto; }
+    .switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .slider { position: absolute; inset: 0; border: 1px solid var(--line); border-radius: 20px; background: #343650; cursor: pointer; transition: .2s; }
+    .slider::after { position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%; background: #c3c1d9; content: ""; transition: .2s; }
+    .switch input:checked + .slider { border-color: #69d7cd; background: rgba(69, 194, 183, .28); }
+    .switch input:checked + .slider::after { background: var(--cyan); transform: translateX(19px); }
+    .switch input:focus-visible + .slider { outline: 2px solid white; outline-offset: 3px; }
+    .primary-button { width: 100%; padding: 13px 18px; border: 0; border-radius: 11px; background: linear-gradient(110deg, #a88bff, #7d72f7); color: #17132d; cursor: pointer; font-weight: 850; box-shadow: 0 8px 25px rgba(130, 105, 255, .22); transition: transform .18s, filter .18s; }
+    .primary-button:hover { filter: brightness(1.09); transform: translateY(-2px); }
+    .primary-button:active { transform: translateY(0); }
+    .error { min-height: 20px; margin: 10px 0 0; color: #ff9aab; font-size: .78rem; }
+    .draw-panel { display: flex; flex-direction: column; }
+    .stats { display: flex; gap: 10px; margin-bottom: 16px; }
+    .stat { flex: 1; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .025); }
+    .stat span, .stat strong { display: block; }
+    .stat span { color: var(--muted); font-size: .69rem; }
+    .stat strong { margin-top: 4px; font-size: 1.02rem; }
+    .result-box { display: grid; min-height: 190px; flex: 1; place-items: center; padding: 18px; border: 1px solid rgba(168, 139, 255, .25); border-radius: 17px; background: radial-gradient(ellipse at center, rgba(125, 102, 255, .16), rgba(11, 13, 29, .72) 72%); text-align: center; }
+    .result-placeholder { color: #a7a4c2; font-size: .9rem; }
+    .result-number { color: #fff; font-size: clamp(3.2rem, 9vw, 5.7rem); font-variant-numeric: tabular-nums; font-weight: 850; letter-spacing: -.065em; line-height: 1; text-shadow: 0 0 40px rgba(168, 139, 255, .4); }
+    .result-number.pop { animation: pop .38s cubic-bezier(.2, .8, .2, 1); }
+    @keyframes pop { 0% { opacity: .4; transform: scale(.78) rotate(-4deg); } 75% { transform: scale(1.06) rotate(1deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+    .range-caption { margin-top: 10px; color: var(--muted); font-size: .75rem; }
+    .draw-actions { display: grid; grid-template-columns: 1fr auto; gap: 9px; margin-top: 14px; }
+    .copy-button { min-width: 95px; }
+    .history-section { margin-top: 22px; }
+    .history-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .history-heading h2 { margin: 0; font-size: .9rem; }
+    .history-list { display: flex; flex-wrap: wrap; gap: 7px; min-height: 33px; margin: 0; padding: 0; list-style: none; }
+    .history-list li { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 255, 255, .035); color: #dbd8ee; font-size: .77rem; font-variant-numeric: tabular-nums; }
+    .history-empty { color: var(--muted); font-size: .78rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+    @media (max-width: 720px) { body { padding: 20px 14px; } .layout { grid-template-columns: 1fr; } .intro { margin-bottom: 20px; } .result-box { min-height: 165px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="topline">
+      <span class="eyebrow">The choice is yours</span>
+      <span class="random-badge">Random draw ready</span>
+    </div>
+    <h1>Lucky Number Lab</h1>
+    <p class="intro">Set your range, take a breath, and let the numbers decide. Use it for games, giveaways, tough choices, or just for fun.</p>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="range-heading">
+        <h2 class="panel-heading" id="range-heading">Set your range <small>Whole numbers only</small></h2>
+        <form id="range-form" novalidate>
+          <div class="range-fields">
+            <div>
+              <label class="field-label" for="minimum">Minimum</label>
+              <input class="number-input" id="minimum" name="minimum" type="number" value="1" step="1" inputmode="numeric">
+            </div>
+            <div>
+              <label class="field-label" for="maximum">Maximum</label>
+              <input class="number-input" id="maximum" name="maximum" type="number" value="100" step="1" inputmode="numeric">
+            </div>
+          </div>
+          <div class="presets" aria-label="Range presets">
+            <button class="preset" type="button" data-min="1" data-max="10">1–10</button>
+            <button class="preset" type="button" data-min="1" data-max="100">1–100</button>
+            <button class="preset" type="button" data-min="1" data-max="1000">1–1,000</button>
+            <button class="preset" type="button" data-min="-100" data-max="100">−100–100</button>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-copy">
+              <strong>Avoid repeats</strong>
+              <span>Draw each number once before starting a fresh cycle.</span>
+            </div>
+            <label class="switch">
+              <input id="avoid-repeats" type="checkbox">
+              <span class="slider"></span>
+              <span class="sr-only">Avoid repeating numbers</span>
+            </label>
+          </div>
+          <button class="primary-button" type="submit">Update range</button>
+          <p class="error" id="range-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="panel draw-panel" aria-labelledby="draw-heading">
+        <h2 class="panel-heading" id="draw-heading">Your next number <small id="range-summary">1 to 100</small></h2>
+        <div class="stats" aria-label="Draw statistics">
+          <div class="stat"><span>Draws this session</span><strong id="draw-count">0</strong></div>
+          <div class="stat"><span>Numbers in range</span><strong id="range-size">100</strong></div>
+        </div>
+        <div class="result-box" aria-live="polite" aria-atomic="true">
+          <div>
+            <div class="result-placeholder" id="result-placeholder">Ready when you are</div>
+            <div class="result-number" id="result" hidden></div>
+            <div class="range-caption" id="result-caption">Choose a range and press draw</div>
+          </div>
+        </div>
+        <div class="draw-actions">
+          <button class="primary-button" id="draw-button" type="button">Generate a number</button>
+          <button class="subtle-button copy-button" id="copy-button" type="button" disabled>Copy result</button>
+        </div>
+        <div class="history-section">
+          <div class="history-heading">
+            <h2>Recent numbers <span id="history-count">(0)</span></h2>
+            <button class="subtle-button" id="clear-history" type="button">Clear</button>
+          </div>
+          <ol class="history-list" id="history-list" aria-label="Recent generated numbers">
+            <li class="history-empty">Your draws will show up here.</li>
+          </ol>
+          <p class="sr-only" id="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var form = document.getElementById("range-form");
+      var minimumInput = document.getElementById("minimum");
+      var maximumInput = document.getElementById("maximum");
+      var avoidRepeats = document.getElementById("avoid-repeats");
+      var error = document.getElementById("range-error");
+      var result = document.getElementById("result");
+      var placeholder = document.getElementById("result-placeholder");
+      var resultCaption = document.getElementById("result-caption");
+      var rangeSummary = document.getElementById("range-summary");
+      var rangeSize = document.getElementById("range-size");
+      var drawCount = document.getElementById("draw-count");
+      var historyList = document.getElementById("history-list");
+      var historyCount = document.getElementById("history-count");
+      var feedback = document.getElementById("feedback");
+      var copyButton = document.getElementById("copy-button");
+      var history = [];
+      var usedNumbers = new Set();
+      var draws = 0;
+      var currentMin = 1n;
+      var currentMax = 100n;
+      var lastNumber = null;
+
+      function formatNumber(value) {
+        return value.toLocaleString("en-US");
+      }
+
+      function getRange() {
+        var min = Number(minimumInput.value);
+        var max = Number(maximumInput.value);
+        if (minimumInput.value.trim() === "" || maximumInput.value.trim() === "") {
+          throw new Error("Enter both a minimum and a maximum.");
+        }
+        if (!Number.isSafeInteger(min) || !Number.isSafeInteger(max)) {
+          throw new Error("Use whole numbers within the safe integer range.");
+        }
+        if (min > max) {
+          throw new Error("The minimum must be less than or equal to the maximum.");
+        }
+        return { min: BigInt(min), max: BigInt(max) };
+      }
+
+      function applyRange() {
+        try {
+          var range = getRange();
+          if (range.min !== currentMin || range.max !== currentMax) {
+            usedNumbers.clear();
+          }
+          currentMin = range.min;
+          currentMax = range.max;
+          error.textContent = "";
+          rangeSummary.textContent = formatNumber(currentMin) + " to " + formatNumber(currentMax);
+          rangeSize.textContent = formatNumber(currentMax - currentMin + 1n);
+          resultCaption.textContent = "Choose a range and press draw";
+          feedback.textContent = "Range updated.";
+          return true;
+        } catch (rangeError) {
+          error.textContent = rangeError.message;
+          return false;
+        }
+      }
+
+      function randomBelow(limit) {
+        var bitCount = 64n;
+        var modulus = 1n << bitCount;
+        var cutoff = modulus - (modulus % limit);
+        var words = new Uint32Array(2);
+        var candidate;
+
+        do {
+          if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+            window.crypto.getRandomValues(words);
+          } else {
+            words[0] = Math.floor(Math.random() * 4294967296);
+            words[1] = Math.floor(Math.random() * 4294967296);
+          }
+          candidate = (BigInt(words[0]) << 32n) | BigInt(words[1]);
+        } while (candidate >= cutoff);
+
+        return candidate % limit;
+      }
+
+      function renderHistory() {
+        historyList.replaceChildren();
+        historyCount.textContent = "(" + history.length + ")";
+        if (history.length === 0) {
+          var empty = document.createElement("li");
+          empty.className = "history-empty";
+          empty.textContent = "Your draws will show up here.";
+          historyList.appendChild(empty);
+          return;
+        }
+        history.forEach(function (number) {
+          var item = document.createElement("li");
+          item.textContent = formatNumber(number);
+          historyList.appendChild(item);
+        });
+      }
+
+      function draw() {
+        if (!applyRange()) return;
+
+        var span = currentMax - currentMin + 1n;
+        if (avoidRepeats.checked && BigInt(usedNumbers.size) >= span) {
+          usedNumbers.clear();
+          feedback.textContent = "Every number was drawn. A fresh no-repeat cycle has started.";
+        }
+
+        var number;
+        do {
+          number = currentMin + randomBelow(span);
+        } while (avoidRepeats.checked && usedNumbers.has(number.toString()));
+
+        if (avoidRepeats.checked) usedNumbers.add(number.toString());
+        lastNumber = number;
+        draws += 1;
+        history.unshift(number);
+        if (history.length > 12) history.pop();
+        drawCount.textContent = formatNumber(BigInt(draws));
+        result.textContent = formatNumber(number);
+        result.hidden = false;
+        result.classList.remove("pop");
+        void result.offsetWidth;
+        result.classList.add("pop");
+        placeholder.hidden = true;
+        resultCaption.textContent = "From " + formatNumber(currentMin) + " to " + formatNumber(currentMax);
+        copyButton.disabled = false;
+        renderHistory();
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (applyRange()) {
+          resultCaption.textContent = "Range updated — ready for the next draw";
+        }
+      });
+
+      document.querySelectorAll(".preset").forEach(function (button) {
+        button.addEventListener("click", function () {
+          minimumInput.value = button.dataset.min;
+          maximumInput.value = button.dataset.max;
+          applyRange();
+        });
+      });
+
+      document.getElementById("draw-button").addEventListener("click", draw);
+      document.getElementById("clear-history").addEventListener("click", function () {
+        history = [];
+        renderHistory();
+        feedback.textContent = "Recent numbers cleared.";
+      });
+
+      copyButton.addEventListener("click", async function () {
+        if (lastNumber === null) return;
+        try {
+          await navigator.clipboard.writeText(lastNumber.toString());
+          feedback.textContent = "Number copied.";
+        } catch (copyError) {
+          feedback.textContent = "Clipboard access is unavailable in this browser.";
+        }
+      });
+
+      applyRange();
+    }());
+  </script>
+</body>
+</html>

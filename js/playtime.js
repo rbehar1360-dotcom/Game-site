@@ -251,7 +251,8 @@
   "SupitDept.html": "supit-dept",
   "VolleyballChallenge.html": "volleyball-challenge",
   "WhackYourBoss.html": "whack-your-boss",
-  "Minesweeper.html": "minesweeper"
+  "Minesweeper.html": "minesweeper",
+  "RandomNumberGenerator.html": "random-number-generator"
 };
 
         const mappedFilename = Object.keys(gameMap).find(key =>
