@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title description">
+  <title id="title">Battleship</title>
+  <desc id="description">A battleship sails across a blue ocean grid.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#18324a"/><stop offset="1" stop-color="#101522"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#347ca2"/><stop offset="1" stop-color="#17425f"/></linearGradient></defs>
+  <rect width="640" height="400" rx="28" fill="url(#bg)"/>
+  <path d="M0 225q80-20 160 0t160 0 160 0 160 0v175H0z" fill="url(#sea)"/>
+  <g fill="none" stroke="#a8e8ed" stroke-opacity=".28" stroke-width="2"><path d="M90 80v240M150 80v240M210 80v240M270 80v240M330 80v240M390 80v240M450 80v240M510 80v240"/><path d="M70 100h500M70 160h500M70 220h500M70 280h500"/></g>
+  <path d="m172 226 304 0-44 51H220z" fill="#293d4d" stroke="#d7e8ef" stroke-width="3"/>
+  <rect x="252" y="178" width="138" height="48" rx="5" fill="#d2e0e8"/>
+  <rect x="291" y="151" width="61" height="27" fill="#7892a6"/>
+  <path d="M320 151v-43m-33 10h70m-40 0 25-26" fill="none" stroke="#d7e8ef" stroke-width="5" stroke-linecap="round"/>
+  <path d="M188 298q50-15 100 0t100 0 100 0" fill="none" stroke="#c6f7f3" stroke-width="5" stroke-linecap="round"/>
+  <text x="320" y="365" fill="#f4f7ff" font-family="Arial,sans-serif" font-size="28" font-weight="800" letter-spacing="8" text-anchor="middle">BATTLESHIP</text>
+</svg>

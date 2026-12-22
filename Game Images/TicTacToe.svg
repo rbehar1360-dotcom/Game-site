@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title description">
+  <title id="title">Tic Tac Toe</title>
+  <desc id="description">A glowing X and O on a classic three-by-three game grid.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17243a"/><stop offset="1" stop-color="#101522"/></linearGradient></defs>
+  <rect width="640" height="400" rx="28" fill="url(#bg)"/>
+  <rect x="208" y="46" width="224" height="224" rx="20" fill="#1b263a"/>
+  <path d="M282 48v220m76-220v220M210 122h220m-220 72h220" stroke="#52627a" stroke-width="8" stroke-linecap="round"/>
+  <path d="m229 62 44 44m0-44-44 44m138 96 44 44m0-44-44 44" stroke="#69e0c0" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="320" cy="158" r="25" fill="none" stroke="#f4cf59" stroke-width="12"/>
+  <circle cx="244" cy="230" r="24" fill="none" stroke="#f4cf59" stroke-width="12"/>
+  <text x="320" y="346" fill="#f4f7ff" font-family="Arial,sans-serif" font-size="27" font-weight="800" letter-spacing="7" text-anchor="middle">TIC TAC TOE</text>
+</svg>

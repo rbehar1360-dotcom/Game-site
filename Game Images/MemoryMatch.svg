@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title description">
+  <title id="title">Memory Match</title>
+  <desc id="description">A grid of cards shows matching symbols as a memory challenge.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17243a"/><stop offset="1" stop-color="#101522"/></linearGradient></defs>
+  <rect width="640" height="400" rx="28" fill="url(#bg)"/>
+  <g fill="#26364d" stroke="#52627a" stroke-width="3">
+    <rect x="198" y="49" width="70" height="78" rx="12"/><rect x="282" y="49" width="70" height="78" rx="12"/><rect x="366" y="49" width="70" height="78" rx="12"/>
+    <rect x="198" y="139" width="70" height="78" rx="12"/><rect x="282" y="139" width="70" height="78" rx="12"/><rect x="366" y="139" width="70" height="78" rx="12"/>
+    <rect x="198" y="229" width="70" height="78" rx="12"/><rect x="282" y="229" width="70" height="78" rx="12"/><rect x="366" y="229" width="70" height="78" rx="12"/>
+  </g>
+  <g fill="#69e0c0" font-family="Arial,sans-serif" font-size="35" font-weight="800" text-anchor="middle">
+    <text x="233" y="101">?</text><text x="317" y="101">★</text><text x="401" y="101">?</text>
+    <text x="233" y="191">●</text><text x="317" y="191">?</text><text x="401" y="191">●</text>
+    <text x="233" y="281">?</text><text x="317" y="281">★</text><text x="401" y="281">?</text>
+  </g>
+  <path d="M475 89h33m-16-16 16 16-16 16" fill="none" stroke="#f4cf59" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="356" fill="#f4f7ff" font-family="Arial,sans-serif" font-size="29" font-weight="800" letter-spacing="7" text-anchor="middle">MEMORY MATCH</text>
+</svg>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../Game%20Images/favicon-96.png?v=4">
+  <script src="../js/theme.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/playtime.js"></script>
+  <link rel="stylesheet" href="../css/local-game-page.css">
+  <title>Memory Match | Ralph&#8217;s Unblocked Games</title>
+  <meta name="description" content="Play Memory Match and find all eight pairs of cards in as few moves as you can.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ralphsunblockedgames.vercel.app/games/MemoryMatch.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ralph&#8217;s Unblocked Games">
+  <meta property="og:title" content="Memory Match | Ralph&#8217;s Unblocked Games">
+  <meta property="og:description" content="Play Memory Match and find all eight pairs of cards in as few moves as you can.">
+  <meta property="og:url" content="https://ralphsunblockedgames.vercel.app/games/MemoryMatch.html">
+  <meta property="og:image" content="https://ralphsunblockedgames.vercel.app/Game%20Images/MemoryMatch.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Memory Match | Ralph&#8217;s Unblocked Games">
+  <meta name="twitter:description" content="Play Memory Match and find all eight pairs of cards in as few moves as you can.">
+  <meta name="twitter:image" content="https://ralphsunblockedgames.vercel.app/Game%20Images/MemoryMatch.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Memory Match","description":"Play Memory Match and find all eight pairs of cards in as few moves as you can.","url":"https://ralphsunblockedgames.vercel.app/games/MemoryMatch.html"}</script>
+</head>
+<body>
+  <header class="header"><h1>&#127918; Memory Match</h1><a href="../">&#8592; Back to Hub</a></header>
+  <main class="game-wrapper">
+    <div class="game-container">
+      <div class="loading" id="loading">Loading Game...</div>
+      <button class="fullscreen-exit" onclick="window.exitFullscreen()" title="Exit Fullscreen">&#10005; Exit Fullscreen</button>
+      <iframe id="gameFrame" src="../GameFiles/memory-match.html" title="Memory Match" allowfullscreen tabindex="0" onload="gameLoaded()"></iframe>
+    </div>
+    <div class="controls"><button onclick="goFullscreen()">Fullscreen</button></div>
+  </main>
+  <script src="../js/local-game-page.js"></script>
+  <footer class="seo-footer"><p>Play more games at <a href="../">Ralph&#8217;s Unblocked Games</a>.</p><a href="../about/">About Ralph&#8217;s Unblocked Games</a></footer>
+</body>
+</html>

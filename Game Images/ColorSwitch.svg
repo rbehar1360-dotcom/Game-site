@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title description">
+  <title id="title">Color Switch</title>
+  <desc id="description">A colored ball bounces through a rotating ring of matching colors.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17243a"/><stop offset="1" stop-color="#101522"/></linearGradient><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect width="640" height="400" rx="28" fill="url(#bg)"/>
+  <path d="M320 65a105 105 0 0 1 105 105" fill="none" stroke="#ed6666" stroke-width="20" stroke-linecap="round"/>
+  <path d="M425 170a105 105 0 0 1-105 105" fill="none" stroke="#f4cf59" stroke-width="20" stroke-linecap="round"/>
+  <path d="M320 275a105 105 0 0 1-105-105" fill="none" stroke="#69e0c0" stroke-width="20" stroke-linecap="round"/>
+  <path d="M215 170A105 105 0 0 1 320 65" fill="none" stroke="#6399ed" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="320" cy="170" r="13" fill="#69e0c0" filter="url(#glow)"/>
+  <path d="M320 247V204" stroke="#f4cf59" stroke-width="4" stroke-dasharray="6 8"/>
+  <circle cx="320" cy="258" r="13" fill="#f4cf59" filter="url(#glow)"/>
+  <text x="320" y="353" fill="#f4f7ff" font-family="Arial,sans-serif" font-size="29" font-weight="800" letter-spacing="8" text-anchor="middle">COLOR SWITCH</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title description">
+  <title id="title">Typing Speed Test</title>
+  <desc id="description">A glowing keyboard and fast WPM score challenge your typing.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17243a"/><stop offset="1" stop-color="#101522"/></linearGradient><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect width="640" height="400" rx="28" fill="url(#bg)"/>
+  <rect x="114" y="99" width="412" height="177" rx="20" fill="#1b263a" stroke="#52627a" stroke-width="3"/>
+  <g fill="#344b66">
+    <rect x="139" y="122" width="45" height="35" rx="6"/><rect x="193" y="122" width="45" height="35" rx="6"/><rect x="247" y="122" width="45" height="35" rx="6"/><rect x="301" y="122" width="45" height="35" rx="6"/><rect x="355" y="122" width="45" height="35" rx="6"/><rect x="409" y="122" width="45" height="35" rx="6"/><rect x="463" y="122" width="38" height="35" rx="6"/>
+    <rect x="139" y="168" width="55" height="35" rx="6"/><rect x="202" y="168" width="45" height="35" rx="6"/><rect x="256" y="168" width="45" height="35" rx="6"/><rect x="310" y="168" width="45" height="35" rx="6"/><rect x="364" y="168" width="45" height="35" rx="6"/><rect x="418" y="168" width="83" height="35" rx="6"/>
+    <rect x="139" y="214" width="80" height="35" rx="6"/><rect x="227" y="214" width="45" height="35" rx="6"/><rect x="280" y="214" width="150" height="35" rx="6"/><rect x="438" y="214" width="63" height="35" rx="6"/>
+  </g>
+  <rect x="256" y="168" width="45" height="35" rx="6" fill="#69e0c0" filter="url(#glow)"/>
+  <text x="320" y="70" fill="#f4f7ff" font-family="Arial,sans-serif" font-size="18" font-weight="800" letter-spacing="4" text-anchor="middle">FAST FINGERS</text>
+  <text x="320" y="337" fill="#69e0c0" font-family="Arial,sans-serif" font-size="38" font-weight="900" text-anchor="middle">72 WPM</text>
+</svg>

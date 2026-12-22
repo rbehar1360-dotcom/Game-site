@@ -267,7 +267,17 @@
   "Nonogram.html": "nonogram",
   "PianoTiles.html": "piano-tiles",
   "Pong.html": "pong",
-  "SpaceInvaders.html": "space-invaders"
+  "SpaceInvaders.html": "space-invaders",
+  "TicTacToe.html": "tic-tac-toe",
+  "Checkers.html": "checkers",
+  "Battleship.html": "battleship",
+  "Reversi.html": "reversi",
+  "DotsAndBoxes.html": "dots-and-boxes",
+  "TypingSpeedTest.html": "typing-speed-test",
+  "ColorSwitch.html": "color-switch",
+  "Hangman.html": "hangman",
+  "MemoryMatch.html": "memory-match",
+  "MathSprint.html": "math-sprint"
 };
 
         const mappedFilename = Object.keys(gameMap).find(key =>
