@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title description">
+  <title id="title">Connect Four</title>
+  <desc id="description">Red and yellow discs line up on a blue Connect Four board.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17243a"/><stop offset="1" stop-color="#101522"/></linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4388e5"/><stop offset="1" stop-color="#2356a1"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <rect width="640" height="400" rx="28" fill="url(#background)"/>
+  <circle cx="90" cy="85" r="95" fill="#4388e5" opacity=".12"/>
+  <rect x="142" y="52" width="356" height="278" rx="22" fill="url(#board)" stroke="#77aaf2" stroke-opacity=".6" stroke-width="3" filter="url(#shadow)"/>
+  <g fill="#111a2b">
+    <circle cx="176" cy="88" r="17"/><circle cx="223" cy="88" r="17"/><circle cx="270" cy="88" r="17"/><circle cx="317" cy="88" r="17"/><circle cx="364" cy="88" r="17"/><circle cx="411" cy="88" r="17"/><circle cx="458" cy="88" r="17"/>
+    <circle cx="176" cy="128" r="17"/><circle cx="223" cy="128" r="17"/><circle cx="270" cy="128" r="17"/><circle cx="317" cy="128" r="17"/><circle cx="364" cy="128" r="17"/><circle cx="411" cy="128" r="17"/><circle cx="458" cy="128" r="17"/>
+    <circle cx="176" cy="168" r="17"/><circle cx="223" cy="168" r="17"/><circle cx="270" cy="168" r="17"/><circle cx="317" cy="168" r="17"/><circle cx="364" cy="168" r="17"/><circle cx="411" cy="168" r="17"/><circle cx="458" cy="168" r="17"/>
+    <circle cx="176" cy="208" r="17"/><circle cx="223" cy="208" r="17"/><circle cx="270" cy="208" r="17"/><circle cx="317" cy="208" r="17"/><circle cx="364" cy="208" r="17"/><circle cx="411" cy="208" r="17"/><circle cx="458" cy="208" r="17"/>
+    <circle cx="176" cy="248" r="17"/><circle cx="223" cy="248" r="17"/><circle cx="270" cy="248" r="17"/><circle cx="317" cy="248" r="17"/><circle cx="364" cy="248" r="17"/><circle cx="411" cy="248" r="17"/><circle cx="458" cy="248" r="17"/>
+    <circle cx="176" cy="288" r="17"/><circle cx="223" cy="288" r="17"/><circle cx="270" cy="288" r="17"/><circle cx="317" cy="288" r="17"/><circle cx="364" cy="288" r="17"/><circle cx="411" cy="288" r="17"/><circle cx="458" cy="288" r="17"/>
+  </g>
+  <g filter="url(#shadow)">
+    <circle cx="223" cy="288" r="16" fill="#f06464"/><circle cx="270" cy="288" r="16" fill="#f06464"/><circle cx="317" cy="288" r="16" fill="#f06464"/><circle cx="364" cy="288" r="16" fill="#f06464"/>
+    <circle cx="270" cy="248" r="16" fill="#f4cf59"/><circle cx="317" cy="248" r="16" fill="#f4cf59"/><circle cx="364" cy="248" r="16" fill="#f06464"/>
+    <circle cx="317" cy="208" r="16" fill="#f06464"/><circle cx="364" cy="208" r="16" fill="#f4cf59"/><circle cx="411" cy="208" r="16" fill="#f4cf59"/>
+  </g>
+  <text x="320" y="370" fill="#f4f7ff" font-family="Arial, sans-serif" font-size="21" font-weight="800" letter-spacing="5" text-anchor="middle">CONNECT FOUR</text>
+</svg>

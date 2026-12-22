@@ -252,7 +252,12 @@
   "VolleyballChallenge.html": "volleyball-challenge",
   "WhackYourBoss.html": "whack-your-boss",
   "Minesweeper.html": "minesweeper",
-  "RandomNumberGenerator.html": "random-number-generator"
+  "RandomNumberGenerator.html": "random-number-generator",
+  "Breakout.html": "breakout",
+  "ConnectFour.html": "connect-four",
+  "ReactionTimeTest.html": "reaction-time-test",
+  "SimonSays.html": "simon-says",
+  "WhackAMole.html": "whack-a-mole"
 };
 
         const mappedFilename = Object.keys(gameMap).find(key =>
