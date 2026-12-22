@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#f8c962"/>
+      <stop offset="1" stop-color="#eb8153"/>
+    </linearGradient>
+    <linearGradient id="fruit" x2="1" y2="1">
+      <stop stop-color="#ffce55"/>
+      <stop offset="1" stop-color="#ee702b"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="34" fill="url(#sky)"/>
+  <path d="M0 204q64-23 128 0t128 0v52H0z" fill="#6ba878"/>
+  <path d="M128 98c-30-28-70-12-71 27-1 35 32 65 71 67 39-2 72-32 71-67-1-39-41-55-71-27z" fill="url(#fruit)" stroke="#b95234" stroke-width="6"/>
+  <path d="M128 98q-6-21 8-34m0 14q20-18 40-9-7 21-33 24" fill="#69ae5c" stroke="#477f4d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 110 128 56l86 54z" fill="#f3f0e2" stroke="#597187" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M63 108v24m130-24v24M49 138h158" fill="none" stroke="#597187" stroke-width="7" stroke-linecap="round"/>
+  <path d="m83 77 5-9m86 9 5-9M34 166l7-7m174 9 7-7" stroke="#fff4c4" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="113" cy="150" r="4" fill="#744234"/>
+  <circle cx="143" cy="150" r="4" fill="#744234"/>
+  <path d="M115 166q13 10 26 0" fill="none" stroke="#744234" stroke-width="4" stroke-linecap="round"/>
+</svg>

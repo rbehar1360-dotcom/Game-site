@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Minesweeper</title>
+  <desc id="desc">An original minefield tile illustration with a small flag and numbered squares.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b385d"/>
+      <stop offset="1" stop-color="#101c32"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0f3f5"/>
+      <stop offset="1" stop-color="#aebbc9"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="34" fill="url(#bg)"/>
+  <rect x="28" y="34" width="200" height="188" rx="18" fill="#8091a5" stroke="#e6edf2" stroke-width="5"/>
+  <rect x="43" y="50" width="53" height="50" rx="5" fill="#26394e" stroke="#d3dde5" stroke-width="4"/>
+  <rect x="101" y="50" width="53" height="50" rx="5" fill="url(#tile)" stroke="#fff" stroke-width="3"/>
+  <text x="127" y="86" fill="#1763ca" font-family="Arial,sans-serif" font-size="32" font-weight="700" text-anchor="middle">1</text>
+  <rect x="159" y="50" width="53" height="50" rx="5" fill="#26394e" stroke="#d3dde5" stroke-width="4"/>
+  <rect x="43" y="107" width="53" height="50" rx="5" fill="url(#tile)" stroke="#fff" stroke-width="3"/>
+  <text x="69" y="143" fill="#288446" font-family="Arial,sans-serif" font-size="32" font-weight="700" text-anchor="middle">2</text>
+  <rect x="101" y="107" width="53" height="50" rx="5" fill="#c94c46" stroke="#ffe0db" stroke-width="4"/>
+  <circle cx="127" cy="132" r="13" fill="#202b38"/>
+  <path d="M127 111v-7m0 56v-7m21-21h7m-56 0h7m36-15 5-5m-40 40 5-5m30 0 5 5m-40-40 5 5" stroke="#202b38" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="122" cy="127" r="3" fill="#fff"/>
+  <rect x="159" y="107" width="53" height="50" rx="5" fill="#26394e" stroke="#d3dde5" stroke-width="4"/>
+  <rect x="43" y="164" width="53" height="43" rx="5" fill="#26394e" stroke="#d3dde5" stroke-width="4"/>
+  <rect x="101" y="164" width="53" height="43" rx="5" fill="url(#tile)" stroke="#fff" stroke-width="3"/>
+  <text x="127" y="196" fill="#d34943" font-family="Arial,sans-serif" font-size="29" font-weight="700" text-anchor="middle">3</text>
+  <rect x="159" y="164" width="53" height="43" rx="5" fill="#26394e" stroke="#d3dde5" stroke-width="4"/>
+  <path d="M188 67v23m0-22 17 6-17 6" fill="none" stroke="#ff6158" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+</svg>

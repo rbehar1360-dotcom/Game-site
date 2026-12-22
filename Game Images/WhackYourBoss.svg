@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="office" x2="0" y2="1">
+      <stop stop-color="#8298c2"/>
+      <stop offset="1" stop-color="#4c5c8b"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="34" fill="url(#office)"/>
+  <rect x="44" y="42" width="168" height="90" rx="8" fill="#c6eced" stroke="#435775" stroke-width="7"/>
+  <path d="M128 44v86" stroke="#435775" stroke-width="5"/>
+  <path d="M0 177h256v29H0z" fill="#8f634e"/>
+  <path d="M21 206v30m214-30v30" stroke="#594d55" stroke-width="10" stroke-linecap="round"/>
+  <path d="M83 176q1-21 20-21h53q19 0 20 21" fill="#28334d"/>
+  <path d="M95 155v-21q0-24 33-24t33 24v21" fill="#354763"/>
+  <path d="M101 132h54" stroke="#9bb2c7" stroke-width="5" stroke-linecap="round"/>
+  <path d="M62 167h31v10H62zm100-27h22v37h-22z" fill="#f4d16e"/>
+  <path d="M174 139q10-15 20 0-10 16-20 0zm10-13v-11" fill="#e97d69" stroke="#934c5c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M51 70h38m-19-17 19 17-19 17m108-10h30" fill="none" stroke="#fff0bb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

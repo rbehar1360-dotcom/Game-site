@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="desert" x2="0" y2="1">
+      <stop stop-color="#ffd783"/>
+      <stop offset="1" stop-color="#ef9862"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="34" fill="url(#desert)"/>
+  <circle cx="191" cy="57" r="29" fill="#fff0b0"/>
+  <path d="M0 190q65-22 128 0t128 0v66H0z" fill="#bf6956"/>
+  <path d="M0 207h256" stroke="#f6c47b" stroke-width="5" stroke-dasharray="14 14"/>
+  <path d="M95 185q-10-28 4-47l19-20 1-28q1-19 20-20 23 0 26 21l-2 31 22 17q15 12 9 29l-7 17h-38l-8-22-17 1-8 21z" fill="#416d58"/>
+  <path d="m117 138-32 18-21-7m65 14-6 28m40-30 8 31" fill="none" stroke="#416d58" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="83" r="3.5" fill="#fff0bd"/>
+  <path d="M207 177v-26l9-10 9 10v26m-13-8h8" fill="none" stroke="#3d7152" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 126h22m-13-12 13 12-13 12" fill="none" stroke="#fff2c2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

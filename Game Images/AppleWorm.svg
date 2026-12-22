@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#a8e7c1"/>
+      <stop offset="1" stop-color="#44ad83"/>
+    </linearGradient>
+    <linearGradient id="fruit" x2="1" y2="1">
+      <stop stop-color="#ff7761"/>
+      <stop offset="1" stop-color="#d82d4c"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="34" fill="url(#sky)"/>
+  <circle cx="48" cy="57" r="20" fill="#e8fff0" opacity=".7"/>
+  <circle cx="210" cy="91" r="13" fill="#e8fff0" opacity=".55"/>
+  <path d="M0 198q65-25 128 0t128 0v58H0z" fill="#267858"/>
+  <path d="M137 76c-8 18-8 31-4 42" fill="none" stroke="#70472b" stroke-width="9" stroke-linecap="round"/>
+  <path d="M136 94c-23-23-47-6-40 18l11 30c8 19 23 27 33 19 12 9 27-1 33-20l9-29c7-23-17-40-39-19-2 2-5 2-7 1z" fill="url(#fruit)"/>
+  <path d="M138 98c12-15 29-18 42-9-7 16-21 22-39 20" fill="#8bd35d"/>
+  <path d="M26 184c19-20 43-21 60-7 15 12 27 13 42 1 16-14 32-13 43 2 11 15 2 29-12 30-10 1-15-7-11-14 4-7 15-6 18 2" fill="none" stroke="#99df58" stroke-width="21" stroke-linecap="round"/>
+  <circle cx="170" cy="179" r="18" fill="#a9eb68" stroke="#367d4b" stroke-width="4"/>
+  <circle cx="176" cy="175" r="3.5" fill="#193b34"/>
+  <circle cx="163" cy="175" r="3.5" fill="#193b34"/>
+  <path d="M164 184q6 6 13 0" fill="none" stroke="#397149" stroke-width="3" stroke-linecap="round"/>
+  <path d="m191 142 5-11m15 19 11-5" stroke="#fff1a6" stroke-width="5" stroke-linecap="round"/>
+</svg>

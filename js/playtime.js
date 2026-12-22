@@ -226,7 +226,32 @@
   "Vex5.html": "vex-5",
   "Vex6.html": "vex-6",
   "Vex7.html": "vex-7",
-  "Vex8.html": "vex-8"
+  "Vex8.html": "vex-8",
+  "MinecraftTowerDefense.html": "minecraft-tower-defense",
+  "AppleShooter.html": "apple-shooter",
+  "AppleWorm.html": "apple-worm",
+  "Brotato.html": "brotato",
+  "CoverOrange.html": "cover-orange",
+  "CoverOrange2.html": "cover-orange-2",
+  "CrazyPenguinCatapult.html": "crazy-penguin-catapult",
+  "DinoRun.html": "dino-run",
+  "GetawayShootout2.html": "getaway-shootout-2",
+  "GoingBalls.html": "going-balls",
+  "GoogleDino.html": "google-dino",
+  "JustAPlatformer.html": "just-a-platformer",
+  "LeafBlowerRevolution.html": "leaf-blower-revolution",
+  "LittleAlchemy2.html": "little-alchemy-2",
+  "RiddleSchool.html": "riddle-school",
+  "RocketLeague.html": "rocket-league",
+  "Solitaire.html": "solitaire",
+  "SonicTheHedgehog.html": "sonic-the-hedgehog",
+  "SonicTheHedgehog2.html": "sonic-the-hedgehog-2",
+  "SonicTheHedgehog3.html": "sonic-the-hedgehog-3",
+  "Stacktris.html": "stacktris",
+  "SupitDept.html": "supit-dept",
+  "VolleyballChallenge.html": "volleyball-challenge",
+  "WhackYourBoss.html": "whack-your-boss",
+  "Minesweeper.html": "minesweeper"
 };
 
         const mappedFilename = Object.keys(gameMap).find(key =>
