@@ -7713,12 +7713,12 @@ z-index: 1000;
 
 
 /* =========================================
-   USERS / GAMES TABS
+   USERS / GAMES / QUESTS TABS
    ========================================= */
 
 .leaderboard-tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
 
     padding: 5px;
@@ -7734,6 +7734,86 @@ z-index: 1000;
         background 0.3s ease,
         border-color 0.3s ease,
         box-shadow 0.3s ease;
+}
+
+/* =========================================
+   QUEST LEADERBOARD
+   ========================================= */
+
+.quest-leaderboard-row {
+    grid-template-columns: 55px minmax(0, 1fr) auto;
+    cursor: default;
+}
+
+.quest-leaderboard-player {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+.quest-leaderboard-name {
+    justify-self: start;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.quest-leaderboard-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.quest-leaderboard-count {
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: var(--background-1);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.quest-leaderboard-points {
+    padding: 8px 11px;
+    border: 1px solid var(--accent);
+    border-radius: 9px;
+    background: var(--background-1);
+    color: var(--accent);
+    font: inherit;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.quest-leaderboard-points:hover,
+.quest-leaderboard-points:focus-visible {
+    box-shadow: 0 0 12px var(--glow);
+}
+
+.quest-leaderboard-breakdown {
+    grid-column: 2 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: var(--background-1);
+    color: var(--text);
+    font-size: 12px;
+}
+
+.quest-leaderboard-breakdown[hidden] {
+    display: none;
 }
 
 .leaderboard-tab {

@@ -25,8 +25,14 @@ const leaderboardUsersTab =
 const leaderboardGamesTab =
     document.getElementById("leaderboardGamesTab");
 
+const leaderboardQuestsTab =
+    document.getElementById("leaderboardQuestsTab");
+
 const leaderboardDescription =
     document.getElementById("leaderboardDescription");
+
+const leaderboardPeriodFilter =
+    document.querySelector(".leaderboard-period-filter");
 
 const gamePlaytimeOverlay =
     document.getElementById("gamePlaytimeOverlay");
@@ -58,6 +64,12 @@ function updateLeaderboardDescription() {
         return;
     }
 
+    if (currentLeaderboardMode === "quests") {
+        leaderboardDescription.textContent =
+            "Lifetime points from completed quests: daily 1, weekly 5, and monthly 10. Click a total to see the breakdown.";
+        return;
+    }
+
     const isDaily =
         leaderboardPeriod &&
         leaderboardPeriod.value === "today";
@@ -72,6 +84,18 @@ function updateLeaderboardDescription() {
     leaderboardDescription.textContent = isDaily
         ? "Who has spent the most time gaming today (UTC)?"
         : "Who has spent the most time gaming?";
+}
+
+function updateLeaderboardFilters() {
+    if (leaderboardPeriodFilter) {
+        leaderboardPeriodFilter.style.display =
+            currentLeaderboardMode === "quests" ? "none" : "";
+    }
+
+    if (leaderboardGame) {
+        leaderboardGame.style.display =
+            currentLeaderboardMode === "users" ? "block" : "none";
+    }
 }
 
 
@@ -280,6 +304,7 @@ function setupLeaderboardGames() {
 
 async function loadUserLeaderboard() {
 
+    leaderboardList.classList.remove("leaderboard-loading");
     leaderboardList.innerHTML =
         '<div class="leaderboard-loading">Loading leaderboard...</div>';
 
@@ -482,6 +507,123 @@ async function loadUserLeaderboard() {
 
 }
 
+// =========================================
+// LOAD QUEST LEADERBOARD
+// =========================================
+
+async function loadQuestLeaderboard() {
+    leaderboardList.classList.remove("leaderboard-loading");
+    leaderboardList.innerHTML =
+        '<div class="leaderboard-loading">Loading quest leaderboard...</div>';
+
+    const { data, error } = await supabaseClient.rpc("get_quest_leaderboard");
+    if (error) {
+        console.error("Could not load quest leaderboard:", error);
+        leaderboardList.textContent =
+            "Could not load quest leaderboard. Apply 20261223_game_quests.sql, 20261224_quest_refresh_and_access.sql, and 20261225_quest_leaderboard.sql in order, then refresh.";
+        leaderboardList.classList.add("leaderboard-loading");
+        return;
+    }
+
+    leaderboardList.replaceChildren();
+    leaderboardList.classList.remove("leaderboard-loading");
+
+    if (!Array.isArray(data)) {
+        leaderboardList.textContent = "The quest leaderboard returned an invalid response.";
+        leaderboardList.classList.add("leaderboard-loading");
+        return;
+    }
+
+    if (!data.length) {
+        leaderboardList.textContent = "No completed quests yet.";
+        leaderboardList.classList.add("leaderboard-loading");
+        return;
+    }
+
+    data.forEach((player, index) => {
+        const dailyCount = Number(player.daily_count) || 0;
+        const weeklyCount = Number(player.weekly_count) || 0;
+        const monthlyCount = Number(player.monthly_count) || 0;
+        const points = dailyCount + weeklyCount * 5 + monthlyCount * 10;
+
+        const row = document.createElement("div");
+        row.className = "leaderboard-row quest-leaderboard-row";
+
+        const rank = document.createElement("div");
+        rank.className = "leaderboard-rank";
+        rank.textContent = index === 0 ? "🥇" :
+            index === 1 ? "🥈" :
+                index === 2 ? "🥉" : `#${index + 1}`;
+
+        const playerDetails = document.createElement("div");
+        playerDetails.className = "quest-leaderboard-player";
+
+        const username = document.createElement("button");
+        username.type = "button";
+        username.className = "quest-leaderboard-name";
+        const playerUsername = player.username || "Player";
+        setRankedUsername(username, playerUsername, player.user_id);
+        username.setAttribute("aria-label", `View ${playerUsername}'s profile`);
+        username.addEventListener("click", () => {
+            if (typeof openUserProfile === "function" && player.user_id) {
+                openUserProfile(player.user_id, playerUsername);
+            }
+        });
+
+        const counts = document.createElement("div");
+        counts.className = "quest-leaderboard-counts";
+        [
+            ["Daily", dailyCount],
+            ["Weekly", weeklyCount],
+            ["Monthly", monthlyCount]
+        ].forEach(([period, count]) => {
+            const badge = document.createElement("span");
+            badge.className = "quest-leaderboard-count";
+            badge.textContent = `${period} ${Number(count).toLocaleString()}`;
+            badge.setAttribute(
+                "aria-label",
+                `${Number(count).toLocaleString()} completed ${period.toLowerCase()} quests`
+            );
+            counts.appendChild(badge);
+        });
+
+        playerDetails.append(username, counts);
+
+        const pointsButton = document.createElement("button");
+        pointsButton.type = "button";
+        pointsButton.className = "quest-leaderboard-points";
+        pointsButton.textContent = `${points.toLocaleString()} pts`;
+        pointsButton.setAttribute(
+            "aria-label",
+            `Show breakdown for ${points.toLocaleString()} quest points`
+        );
+        pointsButton.setAttribute("aria-expanded", "false");
+
+        const breakdown = document.createElement("div");
+        breakdown.className = "quest-leaderboard-breakdown";
+        breakdown.hidden = true;
+        breakdown.id = `questLeaderboardBreakdown${index}`;
+        [
+            ["Daily", dailyCount, 1],
+            ["Weekly", weeklyCount, 5],
+            ["Monthly", monthlyCount, 10]
+        ].forEach(([period, count, weight]) => {
+            const item = document.createElement("span");
+            item.textContent =
+                `${period}: ${Number(count).toLocaleString()} × ${weight} = ${(Number(count) * Number(weight)).toLocaleString()} pts`;
+            breakdown.appendChild(item);
+        });
+        pointsButton.setAttribute("aria-controls", breakdown.id);
+        pointsButton.addEventListener("click", () => {
+            breakdown.hidden = !breakdown.hidden;
+            pointsButton.setAttribute("aria-expanded", String(!breakdown.hidden));
+        });
+
+        row.append(rank, playerDetails, pointsButton, breakdown);
+        leaderboardList.appendChild(row);
+    });
+}
+
 
 // =========================================
 // LOAD GAME LEADERBOARD
@@ -489,6 +631,7 @@ async function loadUserLeaderboard() {
 
 async function loadGameLeaderboard() {
 
+    leaderboardList.classList.remove("leaderboard-loading");
     leaderboardList.innerHTML =
         '<div class="leaderboard-loading">Loading game leaderboard...</div>';
 
@@ -1023,11 +1166,12 @@ if (leaderboardUsersTab) {
             leaderboardGamesTab.classList.remove(
                 "active"
             );
+            leaderboardQuestsTab.classList.remove(
+                "active"
+            );
 
             updateLeaderboardDescription();
-
-            leaderboardGame.style.display =
-                "block";
+            updateLeaderboardFilters();
 
             await loadUserLeaderboard();
 
@@ -1057,17 +1201,37 @@ if (leaderboardGamesTab) {
             leaderboardUsersTab.classList.remove(
                 "active"
             );
+            leaderboardQuestsTab.classList.remove(
+                "active"
+            );
 
             updateLeaderboardDescription();
-
-            leaderboardGame.style.display =
-                "none";
+            updateLeaderboardFilters();
 
             await loadGameLeaderboard();
 
         }
     );
 
+}
+
+// =========================================
+// QUESTS TAB
+// =========================================
+
+if (leaderboardQuestsTab) {
+    leaderboardQuestsTab.addEventListener("click", async function() {
+        currentLeaderboardMode = "quests";
+
+        leaderboardQuestsTab.classList.add("active");
+        leaderboardUsersTab.classList.remove("active");
+        leaderboardGamesTab.classList.remove("active");
+
+        updateLeaderboardDescription();
+        updateLeaderboardFilters();
+
+        await loadQuestLeaderboard();
+    });
 }
 
 
@@ -1113,9 +1277,11 @@ if (leaderboardButton) {
             leaderboardGamesTab.classList.remove(
                 "active"
             );
+            leaderboardQuestsTab.classList.remove(
+                "active"
+            );
 
-            leaderboardGame.style.display =
-                "block";
+            updateLeaderboardFilters();
 
             await loadUserLeaderboard();
 
@@ -1293,7 +1459,7 @@ if (leaderboardPeriod) {
 
             if (currentLeaderboardMode === "games") {
                 await loadGameLeaderboard();
-            } else {
+            } else if (currentLeaderboardMode === "users") {
                 await loadUserLeaderboard();
             }
         }
