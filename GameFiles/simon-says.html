@@ -4,5 +4,71 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#101522;color:#f4f7ff;font-family:system-ui,sans-serif}.wrap{width:min(460px,100%);text-align:center}h1{margin:0;font-size:40px;letter-spacing:-1px}.sub{color:#aab6ca;margin:6px 0 16px}.top{display:flex;justify-content:center;gap:10px;margin-bottom:16px}.pill{padding:8px 16px;background:#1b263a;border:1px solid #34425a;border-radius:10px;color:#c5d0e1}.board{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:370px;margin:auto}.pad{aspect-ratio:1;border:0;border-radius:22px;opacity:.78;cursor:pointer;transition:filter .12s,opacity .12s,transform .12s}.pad:active,.pad.active{opacity:1;filter:brightness(1.6);transform:scale(.97)}.green{background:#27b57c}.red{background:#e65e66}.yellow{background:#e9bd4d}.blue{background:#558de8}.pad:focus-visible{outline:4px solid white;outline-offset:3px}.controls{margin-top:18px}.controls button{padding:11px 22px;border:0;border-radius:10px;background:#69e0c0;color:#10201e;font-weight:800;cursor:pointer}.status{min-height:24px;color:#aab6ca;margin-top:14px}
 </style></head><body><main class="wrap"><h1>Simon Says</h1><p class="sub">Watch the pattern, then repeat it.</p><div class="top"><div class="pill">Level: <b id="level">0</b></div><div class="pill">Best: <b id="best">0</b></div></div><div class="board"><button class="pad green" data-pad="0" aria-label="Green"></button><button class="pad red" data-pad="1" aria-label="Red"></button><button class="pad yellow" data-pad="2" aria-label="Yellow"></button><button class="pad blue" data-pad="3" aria-label="Blue"></button></div><div class="controls"><button id="start">Start game</button><p class="status" id="status">Press Start to begin.</p></div></main>
 <script>
-(()=>{const pads=[...document.querySelectorAll('.pad')],levelEl=document.querySelector('#level'),bestEl=document.querySelector('#best'),status=document.querySelector('#status'),start=document.querySelector('#start');let sequence=[],input=0,playing=false,accepting=false,best=Number(localStorage.getItem('simon-best')||0);bestEl.textContent=best;const sleep=ms=>new Promise(r=>setTimeout(r,ms));async function flash(i){pads[i].classList.add('active');await sleep(360);pads[i].classList.remove('active');await sleep(140)}async function showSequence(){accepting=false;status.textContent='Watch the pattern…';await sleep(450);for(const n of sequence){await flash(n)}accepting=true;input=0;status.textContent='Your turn — repeat the pattern.'}async function next(){sequence.push(Math.floor(Math.random()*4));levelEl.textContent=sequence.length;await showSequence()}function end(){playing=false;accepting=false;status.textContent='Wrong pattern! You reached level '+sequence.length+'.';if(sequence.length>best){best=sequence.length;localStorage.setItem('simon-best',best);bestEl.textContent=best}start.textContent='Play again'}pads.forEach((p,i)=>p.addEventListener('click',async()=>{if(!playing||!accepting)return;accepting=false;await flash(i);if(sequence[input]!==i){end();return}input++;if(input===sequence.length){status.textContent='Correct!';await sleep(550);if(playing)next()}else accepting=true}));start.addEventListener('click',()=>{sequence=[];input=0;playing=true;levelEl.textContent='0';start.textContent='Restart';next()})})();
+(()=>{
+  const pads=[...document.querySelectorAll('.pad')],levelEl=document.querySelector('#level'),bestEl=document.querySelector('#best'),status=document.querySelector('#status'),start=document.querySelector('#start');
+  let sequence=[],input=0,playing=false,accepting=false,best=Number(localStorage.getItem('simon-best')||0),generation=0;
+  bestEl.textContent=best;
+  const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  async function flash(index,game){
+    if(game!==generation)return false;
+    pads[index].classList.add('active');
+    await sleep(360);
+    if(game!==generation)return false;
+    pads[index].classList.remove('active');
+    await sleep(140);
+    return game===generation;
+  }
+  async function showSequence(game){
+    accepting=false;
+    status.textContent='Watch the pattern...';
+    await sleep(450);
+    if(game!==generation||!playing)return;
+    for(const value of sequence){if(!await flash(value,game))return;}
+    if(game!==generation||!playing)return;
+    accepting=true;
+    input=0;
+    status.textContent='Your turn - repeat the pattern.';
+  }
+  async function next(game){
+    if(game!==generation||!playing)return;
+    sequence.push(Math.floor(Math.random()*4));
+    levelEl.textContent=sequence.length;
+    await showSequence(game);
+  }
+  function end(game){
+    if(game!==generation)return;
+    playing=false;
+    accepting=false;
+    status.textContent='Wrong pattern! You reached level '+sequence.length+'.';
+    if(sequence.length>best){best=sequence.length;localStorage.setItem('simon-best',best);bestEl.textContent=best;}
+    start.textContent='Play again';
+  }
+  pads.forEach((pad,index)=>pad.addEventListener('click',async()=>{
+    if(!playing||!accepting)return;
+    accepting=false;
+    const game=generation;
+    if(!await flash(index,game)||game!==generation||!playing)return;
+    if(sequence[input]!==index){end(game);return;}
+    input++;
+    if(input===sequence.length){
+      status.textContent='Correct!';
+      await sleep(550);
+      if(game===generation&&playing)next(game);
+    }else{
+      accepting=true;
+      status.textContent='Your turn - repeat the pattern.';
+    }
+  }));
+  start.addEventListener('click',()=>{
+    generation++;
+    pads.forEach(pad=>pad.classList.remove('active'));
+    sequence=[];
+    input=0;
+    playing=true;
+    accepting=false;
+    levelEl.textContent='0';
+    start.textContent='Restart';
+    next(generation);
+  });
+})();
 </script></body></html>

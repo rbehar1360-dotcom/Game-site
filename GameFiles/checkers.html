@@ -1,1 +1,240 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkers</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:#101522;color:#f4f7ff;font:16px system-ui,sans-serif}.wrap{width:min(620px,100%);text-align:center}h1{margin:0;font-size:clamp(30px,6vw,42px)}.sub,.hint{color:#aab6ca}.panel{background:#1b263a;border:1px solid #34425a;border-radius:14px;padding:14px;margin:14px auto}.status{min-height:25px;color:#aab6ca}button{cursor:pointer;font:inherit}button:focus-visible,input:focus-visible{outline:3px solid #69e0c0;outline-offset:2px}.action{padding:10px 18px;border:0;border-radius:9px;background:#69e0c0;color:#10201e;font-weight:800;margin:4px}.grid{display:grid;gap:6px;justify-content:center;margin:16px auto}.cell{border:1px solid #52627a;border-radius:7px;background:#26364d;color:white;font-weight:800;display:grid;place-items:center;aspect-ratio:1;min-width:0}.cell.on{background:#69e0c0;color:#10201e}.cell.hit{background:#e66b72}.cell.miss{background:#52627a}.hide{display:none}@media(max-width:420px){.cell{font-size:13px}}</style></head><body><main class="wrap"><h1>Checkers</h1><p class="sub">Jump your opponent's pieces. Red moves first.</p><p id="status" class="status">Red's turn.</p><div id="board" class="grid" style="grid-template-columns:repeat(8,min(10vw,54px))"></div><button class="action" id="reset">New game</button></main><script>(()=>{const root=document.querySelector('#board'),status=document.querySelector('#status');let a,turn,selected,done;function reset(){a=Array.from({length:8},()=>Array(8).fill(0));for(let r=0;r<3;r++)for(let c=0;c<8;c++)if((r+c)%2)a[r][c]=2;for(let r=5;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2)a[r][c]=1;turn=1;selected=null;done=false;status.textContent="Red's turn.";draw()}function draw(){root.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const b=document.createElement('button');b.className='cell';b.style.background=(r+c)%2?'#354a63':'#d7dfeb';b.style.color='#101522';b.style.border=selected&&selected[0]===r&&selected[1]===c?'3px solid #69e0c0':'1px solid #52627a';b.textContent=a[r][c]?(a[r][c]===1?'🔴':'⚫'):'';b.onclick=()=>click(r,c);root.appendChild(b)}}function click(r,c){if(done)return;if(selected){const [sr,sc]=selected,dr=r-sr,dc=c-sc,p=a[sr][sc];if(!a[r][c]&&Math.abs(dc)===1&&dr===(p===1?-1:1)){a[r][c]=p;a[sr][sc]=0;selected=null;next();draw();return}if(!a[r][c]&&Math.abs(dc)===2&&dr===(p===1?-2:2)&&a[sr+dr/2][sc+dc/2]===3-p){a[r][c]=p;a[sr][sc]=0;a[sr+dr/2][sc+dc/2]=0;selected=null;next();draw();return}}if(a[r][c]===turn){selected=[r,c];draw()}}function next(){turn=3-turn;const count=a.flat().filter(v=>v===turn).length;if(!count){done=true;status.textContent=(turn===1?'Black':'Red')+' wins!'}else status.textContent=(turn===1?'Red':'Black')+' to move.'}document.querySelector('#reset').onclick=reset;reset()})();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkers</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:#101522;color:#f4f7ff;font:16px system-ui,sans-serif}
+    .wrap{width:min(620px,100%);text-align:center}
+    h1{margin:0;font-size:clamp(30px,6vw,42px)}
+    .sub,.hint{color:#aab6ca}
+    .panel{background:#1b263a;border:1px solid #34425a;border-radius:14px;padding:14px;margin:14px auto}
+    .status{min-height:25px;color:#aab6ca}
+    button{cursor:pointer;font:inherit}
+    button:focus-visible,input:focus-visible{outline:3px solid #69e0c0;outline-offset:2px}
+    .action{padding:10px 18px;border:0;border-radius:9px;background:#69e0c0;color:#10201e;font-weight:800;margin:4px}
+    .grid{display:grid;gap:6px;justify-content:center;margin:16px auto}
+    .cell{border:1px solid #52627a;border-radius:7px;background:#26364d;color:white;font-weight:800;display:grid;place-items:center;aspect-ratio:1;min-width:0}
+    .cell.on{background:#69e0c0;color:#10201e}
+    .cell.hit{background:#e66b72}
+    .cell.miss{background:#52627a}
+    .hide{display:none}
+    @media(max-width:420px){.cell{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Checkers</h1>
+    <p class="sub">Red moves first. Captures are forced; reach the far edge to crown a king, and keep jumping while captures remain.</p>
+    <p id="status" class="status">Red's turn.</p>
+    <div id="board" class="grid" style="grid-template-columns:repeat(8,min(10vw,54px))"></div>
+    <button class="action" id="reset">New game</button>
+  </main>
+  <script>
+    (() => {
+      const root = document.querySelector('#board');
+      const status = document.querySelector('#status');
+      let board;
+      let turn;
+      let selected;
+      let done;
+
+      function currentPlayer() {
+        return turn === 1 ? 'Red' : 'Black';
+      }
+
+      function playerOf(piece) {
+        return piece === 1 || piece === 3 ? 1 : piece === 2 || piece === 4 ? 2 : 0;
+      }
+
+      function isKing(piece) {
+        return piece === 3 || piece === 4;
+      }
+
+      function rowStepsFor(piece) {
+        if (isKing(piece)) return [-1, 1];
+        return [playerOf(piece) === 1 ? -1 : 1];
+      }
+
+      function canCaptureFrom(row, col) {
+        const piece = board[row][col];
+        if (playerOf(piece) !== turn) return false;
+
+        for (const rowStep of rowStepsFor(piece)) {
+          for (const colStep of [-1, 1]) {
+            const middleRow = row + rowStep;
+            const middleCol = col + colStep;
+            const landingRow = row + rowStep * 2;
+            const landingCol = col + colStep * 2;
+
+            if (
+              landingRow >= 0 && landingRow < 8 &&
+              landingCol >= 0 && landingCol < 8 &&
+              playerOf(board[middleRow][middleCol]) === 3 - turn &&
+              board[landingRow][landingCol] === 0
+            ) {
+              return true;
+            }
+          }
+        }
+
+        return false;
+      }
+
+      function captureIsAvailable() {
+        for (let row = 0; row < 8; row++) {
+          for (let col = 0; col < 8; col++) {
+            if (canCaptureFrom(row, col)) return true;
+          }
+        }
+        return false;
+      }
+
+      function hasLegalMove() {
+        if (captureIsAvailable()) return true;
+
+        for (let row = 0; row < 8; row++) {
+          for (let col = 0; col < 8; col++) {
+            const piece = board[row][col];
+            if (playerOf(piece) !== turn) continue;
+
+            for (const rowStep of rowStepsFor(piece)) {
+              for (const colStep of [-1, 1]) {
+                const nextRow = row + rowStep;
+                const nextCol = col + colStep;
+                if (
+                  nextRow >= 0 && nextRow < 8 &&
+                  nextCol >= 0 && nextCol < 8 &&
+                  board[nextRow][nextCol] === 0
+                ) {
+                  return true;
+                }
+              }
+            }
+          }
+        }
+
+        return false;
+      }
+
+      function reset() {
+        board = Array.from({length: 8}, () => Array(8).fill(0));
+        for (let row = 0; row < 3; row++) {
+          for (let col = 0; col < 8; col++) {
+            if ((row + col) % 2) board[row][col] = 2;
+          }
+        }
+        for (let row = 5; row < 8; row++) {
+          for (let col = 0; col < 8; col++) {
+            if ((row + col) % 2) board[row][col] = 1;
+          }
+        }
+        turn = 1;
+        selected = null;
+        done = false;
+        status.textContent = "Red's turn.";
+        draw();
+      }
+
+      function draw() {
+        root.innerHTML = '';
+        for (let row = 0; row < 8; row++) {
+          for (let col = 0; col < 8; col++) {
+            const cell = document.createElement('button');
+            cell.className = 'cell';
+            cell.style.background = (row + col) % 2 ? '#354a63' : '#d7dfeb';
+            cell.style.color = '#101522';
+            cell.style.border = selected && selected[0] === row && selected[1] === col
+              ? '3px solid #69e0c0'
+              : '1px solid #52627a';
+            const piece = board[row][col];
+            cell.textContent = piece
+              ? (playerOf(piece) === 1 ? '🔴' : '⚫') + (isKing(piece) ? '♛' : '')
+              : '';
+            cell.onclick = () => click(row, col);
+            root.appendChild(cell);
+          }
+        }
+      }
+
+      function click(row, col) {
+        if (done) return;
+
+        const mustCapture = captureIsAvailable();
+        if (playerOf(board[row][col]) === turn) {
+          if (!mustCapture || canCaptureFrom(row, col)) {
+            selected = [row, col];
+            draw();
+          } else {
+            status.textContent = `${currentPlayer()} must capture if possible.`;
+          }
+          return;
+        }
+
+        if (!selected) return;
+
+        const [fromRow, fromCol] = selected;
+        const rowDelta = row - fromRow;
+        const colDelta = col - fromCol;
+        const piece = board[fromRow][fromCol];
+        const validCaptureDirection = rowStepsFor(piece).includes(rowDelta / 2);
+
+        if (
+          Math.abs(rowDelta) === 2 &&
+          Math.abs(colDelta) === 2 &&
+          validCaptureDirection &&
+          board[row][col] === 0 &&
+          playerOf(board[fromRow + rowDelta / 2][fromCol + colDelta / 2]) === 3 - turn
+        ) {
+          const promoted = !isKing(piece) && ((piece === 1 && row === 0) || (piece === 2 && row === 7));
+          board[row][col] = promoted ? piece + 2 : piece;
+          board[fromRow][fromCol] = 0;
+          board[fromRow + rowDelta / 2][fromCol + colDelta / 2] = 0;
+
+          if (!promoted && canCaptureFrom(row, col)) {
+            selected = [row, col];
+            status.textContent = `${currentPlayer()} must continue jumping.`;
+          } else {
+            selected = null;
+            next();
+          }
+          draw();
+          return;
+        }
+
+        if (
+          !mustCapture &&
+          board[row][col] === 0 &&
+          Math.abs(colDelta) === 1 &&
+          rowStepsFor(piece).includes(rowDelta)
+        ) {
+          const promoted = !isKing(piece) && ((piece === 1 && row === 0) || (piece === 2 && row === 7));
+          board[row][col] = promoted ? piece + 2 : piece;
+          board[fromRow][fromCol] = 0;
+          selected = null;
+          next();
+          draw();
+        }
+      }
+
+      function next() {
+        turn = 3 - turn;
+        const count = board.flat().filter(piece => playerOf(piece) === turn).length;
+        if (!count || !hasLegalMove()) {
+          done = true;
+          status.textContent = (turn === 1 ? 'Black' : 'Red') + ' wins!';
+        } else if (captureIsAvailable()) {
+          status.textContent = `${currentPlayer()} must capture if possible.`;
+        } else {
+          status.textContent = `${currentPlayer()} to move.`;
+        }
+      }
+
+      document.querySelector('#reset').onclick = reset;
+      reset();
+    })();
+  </script>
+</body>
+</html>
