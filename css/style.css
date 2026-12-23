@@ -12162,3 +12162,445 @@ z-index: 1000;
     font-size: 11px;
   }
 }
+
+.quests-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.quests-overlay[hidden] {
+  display: none;
+}
+
+.quests-window {
+  width: min(680px, 100%);
+  max-height: 88vh;
+  overflow: auto;
+  border: 1px solid var(--accent);
+  border-radius: 18px;
+  background: var(--header);
+  color: var(--text);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 25px var(--shadow);
+}
+
+.quests-header,
+.quest-card-heading,
+.quest-card-footer,
+.quest-owner-card-heading,
+.quest-owner-toolbar,
+.quest-owner-template-header,
+.quest-template-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quests-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.quests-header h2 {
+  margin: 0;
+  color: var(--accent);
+}
+
+.quests-header p,
+.quest-owner-toolbar p {
+  margin: 5px 0 0;
+  opacity: 0.72;
+}
+
+.quest-period-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 16px 20px 8px;
+}
+
+.quest-period-tab,
+.quest-owner-assign button,
+.quest-access-actions button,
+.quest-template-buttons button,
+.quest-template-actions button,
+.quest-card-footer button,
+.quest-owner-card button {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 13px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+
+.quest-period-tab.active {
+  background: var(--accent);
+  color: #001018;
+  font-weight: 700;
+}
+
+.my-quest-status,
+.quest-owner-status,
+.quest-owner-note {
+  margin: 8px 20px 12px;
+  color: var(--accent);
+}
+
+.my-quest-status.error,
+.quest-owner-status.error {
+  color: #ff8484;
+}
+
+.my-quest-list,
+.quest-owner-assignments,
+.quest-template-list {
+  display: grid;
+  gap: 10px;
+  padding: 0 20px 20px;
+}
+
+.quest-card,
+.quest-owner-card,
+.quest-template-card {
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.quest-card.is-complete {
+  border-color: #36c978;
+}
+
+.quest-card.is-claimed {
+  opacity: 0.72;
+}
+
+.quest-title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.quest-reward {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.quest-description,
+.quest-template-details p {
+  margin: 8px 0;
+  opacity: 0.78;
+  line-height: 1.45;
+}
+
+.quest-progress-text {
+  margin: 10px 0 5px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.quest-progress-bar {
+  display: block;
+  width: 100%;
+  height: 10px;
+  accent-color: var(--accent);
+}
+
+.quest-card-footer {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.quest-deadline,
+.quest-in-progress {
+  opacity: 0.7;
+}
+
+.quest-claimed {
+  color: #61d693;
+  font-weight: 700;
+}
+
+.quest-card-footer .quest-claim-button,
+.quest-template-buttons button[type="submit"] {
+  background: #168a4a;
+  color: #fff;
+  font-weight: 700;
+}
+
+.quest-card-footer button:disabled,
+.quest-template-actions button:disabled,
+.quest-owner-card button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.quest-empty {
+  padding: 20px;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.quest-owner-toolbar {
+  padding: 16px 20px 8px;
+}
+
+#ownerQuestsView {
+  max-height: calc(85vh - 120px);
+  overflow-y: auto;
+}
+
+.quest-owner-toolbar button,
+.quest-owner-template-header button {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: var(--accent);
+  color: #001018;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quest-auto-setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+}
+
+.quest-owner-note {
+  color: var(--text);
+  opacity: 0.7;
+  line-height: 1.45;
+}
+
+.quest-owner-assign {
+  display: grid;
+  grid-template-columns: auto minmax(140px, 1fr) auto minmax(120px, 0.6fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px 18px;
+}
+
+.quest-owner-assign select,
+.quest-template-field input,
+.quest-template-field select {
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: var(--header);
+  color: var(--text);
+}
+
+.quest-owner-assign button {
+  background: #168a4a;
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quest-access-management {
+  display: grid;
+  gap: 8px;
+  margin: 0 20px 18px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.quest-access-management h3,
+.quest-access-management p {
+  margin: 0;
+}
+
+.quest-access-management h3 {
+  color: var(--accent);
+}
+
+.quest-access-management > div:first-child p {
+  margin-top: 5px;
+  opacity: 0.72;
+  line-height: 1.45;
+}
+
+.quest-access-management select {
+  width: 100%;
+  min-height: 130px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: var(--header);
+  color: var(--text);
+}
+
+.quest-access-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quest-access-actions button {
+  background: var(--header);
+}
+
+.quest-access-actions button.danger {
+  background: #a83232;
+  color: #fff;
+}
+
+.quest-access-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.quest-owner-template-header {
+  margin: 0 20px 10px;
+}
+
+.quest-owner-template-header h3 {
+  color: var(--accent);
+}
+
+.quest-template-list {
+  max-height: 38vh;
+  overflow: auto;
+}
+
+.quest-template-card {
+  align-items: flex-start;
+}
+
+.quest-template-details {
+  min-width: 0;
+}
+
+.quest-template-details strong {
+  color: var(--accent);
+}
+
+.quest-template-active {
+  color: #61d693;
+  font-size: 12px;
+}
+
+.quest-template-inactive {
+  color: #ffb267;
+  font-size: 12px;
+}
+
+.quest-template-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.quest-template-actions button.danger,
+.quest-owner-card button.danger {
+  background: #a83232;
+  color: #fff;
+}
+
+.quest-template-editor:not([hidden]) {
+  margin: 0 20px 16px;
+  padding: 15px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.quest-template-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quest-template-form h4 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--accent);
+}
+
+.quest-template-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.quest-template-field input[type="checkbox"] {
+  justify-self: start;
+  width: 20px;
+  height: 20px;
+}
+
+.quest-template-buttons {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+
+.quest-template-buttons button.secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.quest-owner-assignments {
+  max-height: 40vh;
+  overflow: auto;
+}
+
+.quest-owner-card-heading {
+  color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .quest-owner-assign {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .quest-owner-assign label:nth-of-type(2) {
+    grid-column: 1;
+  }
+
+  .quest-owner-assign button {
+    grid-column: 1 / -1;
+  }
+
+  .quest-access-actions button {
+    flex: 1 1 42%;
+  }
+}
+
+@media (max-width: 480px) {
+  .quests-overlay {
+    padding: 8px;
+  }
+
+  .quests-window {
+    max-height: 94vh;
+  }
+
+  .quest-template-form {
+    grid-template-columns: 1fr;
+  }
+
+  .quest-template-form h4,
+  .quest-template-buttons {
+    grid-column: 1;
+  }
+
+  .quest-template-card {
+    flex-direction: column;
+  }
+}

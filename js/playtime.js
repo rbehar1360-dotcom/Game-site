@@ -776,6 +776,7 @@
     let lastSaveTime = Date.now();
     let pendingPlaytimeSeconds = 0;
     let isSaving = false;
+    let lastQuestHeartbeatAttempt = 0;
 
     function getSupabase() {
         if (typeof supabaseClient === "undefined") {
@@ -859,7 +860,33 @@ function isGameActive() {
 }
 async function trackerLoop() {
     await savePlaytime();
+    await trackQuestHeartbeat();
     setTimeout(trackerLoop, 5000);
+}
+
+async function trackQuestHeartbeat() {
+    if (!isGameActive() || Date.now() - lastQuestHeartbeatAttempt < 15000) {
+        return;
+    }
+
+    lastQuestHeartbeatAttempt = Date.now();
+    const supabase = getSupabase();
+    if (!supabase) return;
+
+    try {
+        const { data: { session }, error: authError } = await supabase.auth.getSession();
+        if (authError) throw authError;
+        if (!session?.user) return;
+
+        const { error } = await supabase.rpc("track_quest_playtime", {
+            p_game_id: gameId
+        });
+        if (error) {
+            console.error("Quest playtime could not be recorded:", error);
+        }
+    } catch (error) {
+        console.error("Quest playtime tracking failed:", error);
+    }
 }
     // Start loop
     trackerLoop();

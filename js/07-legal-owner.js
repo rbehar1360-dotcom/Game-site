@@ -333,6 +333,9 @@ const ownerIssueReportsTab =
 const ownerCoinsHistoryTab =
     document.getElementById("ownerCoinsHistoryTab");
 
+const ownerQuestsTab =
+    document.getElementById("ownerQuestsTab");
+
 const ownerModeratorStatsTab =
     document.getElementById("ownerModeratorStatsTab");
 
@@ -347,6 +350,9 @@ const ownerIssueReportsView =
 
 const ownerCoinsHistoryView =
     document.getElementById("ownerCoinsHistoryView");
+
+const ownerQuestsView =
+    document.getElementById("ownerQuestsView");
 
 const ownerModeratorStatsView =
     document.getElementById("ownerModeratorStatsView");
@@ -1202,7 +1208,8 @@ async function activateOwnerTab(selectedTab) {
         [ownerSuggestionsTab, ownerSuggestionsView],
         [ownerIssueReportsTab, ownerIssueReportsView],
         [ownerModeratorStatsTab, ownerModeratorStatsView],
-        [ownerCoinsHistoryTab, ownerCoinsHistoryView]
+        [ownerCoinsHistoryTab, ownerCoinsHistoryView],
+        [ownerQuestsTab, ownerQuestsView]
     ];
 
     sections.forEach(([tab, view]) => {
@@ -1224,6 +1231,8 @@ async function activateOwnerTab(selectedTab) {
         await loadOwnerCoinsHistory();
     } else if (selectedTab === ownerModeratorStatsTab) {
         await loadOwnerModeratorStats();
+    } else if (selectedTab === ownerQuestsTab) {
+        await loadOwnerQuestControl();
     }
 }
 
@@ -2752,7 +2761,8 @@ if (closeModeratorPanel) {
     ownerSuggestionsTab,
     ownerIssueReportsTab,
     ownerModeratorStatsTab,
-    ownerCoinsHistoryTab
+    ownerCoinsHistoryTab,
+    ownerQuestsTab
 ].filter(Boolean).forEach(tab => {
     tab.addEventListener("click", async () => {
         await activateOwnerTab(tab);

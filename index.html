@@ -66,6 +66,7 @@
 <script src="js/08-profile.js" defer></script>
 <script src="js/09-achievements.js" defer></script>
 <script src="js/10-ranks.js" defer></script>
+<script src="js/11-quests.js" defer></script>
 </head>
 
 <body>
@@ -148,6 +149,10 @@
 
     <button id="achievementsButton">
       🏅 Achievements
+    </button>
+
+    <button id="questsButton" type="button">
+      🎯 Quests
     </button>
 
     <button id="ownerPanelButton" style="display: none;">
@@ -237,6 +242,16 @@
         aria-controls="ownerCoinsHistoryView"
       >
         Coins - History
+      </button>
+      <button
+        id="ownerQuestsTab"
+        class="owner-tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="ownerQuestsView"
+      >
+        Quests
       </button>
     </div>
 
@@ -400,6 +415,70 @@
       <p class="owner-coins-note">
         “Coins removed” includes coin balance decreases such as purchases and owner adjustments. Older spending cannot be reconstructed because no transaction history was recorded before this migration.
       </p>
+    </section>
+
+    <section
+      id="ownerQuestsView"
+      class="owner-panel-view"
+      role="tabpanel"
+      aria-labelledby="ownerQuestsTab"
+      hidden
+    >
+      <div class="quest-owner-toolbar">
+        <div>
+          <strong>Quest control</strong>
+          <p>Manage quest templates, assign random quests, and review player progress.</p>
+        </div>
+        <button id="refreshOwnerQuests" type="button">↻ Refresh</button>
+      </div>
+      <label class="quest-auto-setting">
+        <input id="questAutoAssign" type="checkbox">
+        Automatically give each player 3 random quests per period
+      </label>
+      <p class="quest-owner-note">
+        Automatic assignment is off initially. Daily rewards are capped at 5 coins, weekly at 25, and monthly at 100 per quest.
+      </p>
+      <div class="quest-owner-assign">
+        <label for="questOwnerUser">Player</label>
+        <select id="questOwnerUser" aria-label="Select player for quests">
+          <option value="">Loading players...</option>
+        </select>
+        <label for="questOwnerPeriod">Period</label>
+        <select id="questOwnerPeriod" aria-label="Quest period">
+          <option value="all">All periods</option>
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+        </select>
+        <button id="assignOwnerQuests" type="button">🎲 Assign random quests</button>
+      </div>
+      <section class="quest-access-management" aria-labelledby="questAccessHeading">
+        <div>
+          <h3 id="questAccessHeading">Quest access</h3>
+          <p>Revoking access removes all unclaimed quests. Claimed rewards remain in the player’s balance and history.</p>
+        </div>
+        <label for="questBulkUsers">Accounts (Ctrl-click to select multiple)</label>
+        <select id="questBulkUsers" multiple size="7" aria-label="Select accounts for bulk quest access changes"></select>
+        <div class="quest-access-actions">
+          <button id="selectAllQuestUsers" type="button">Select all</button>
+          <button id="clearQuestUsers" type="button">Clear selection</button>
+          <button id="revokeSelectedQuestAccess" type="button" class="danger">Revoke selected</button>
+          <button id="restoreSelectedQuestAccess" type="button">Restore selected</button>
+          <button id="revokeAllQuestAccess" type="button" class="danger">Revoke all players</button>
+          <button id="restoreAllQuestAccess" type="button">Restore all players</button>
+        </div>
+        <p id="questAccessStatus" class="quest-owner-status" role="status" aria-live="polite"></p>
+      </section>
+      <div class="quest-owner-template-header">
+        <h3>Quest templates</h3>
+        <button id="newQuestTemplate" type="button">＋ New template</button>
+      </div>
+      <p class="quest-owner-note">Template edits apply to future assignments. Existing quests keep their original goals and rewards.</p>
+      <div id="questTemplateEditor" class="quest-template-editor" hidden></div>
+      <p id="ownerQuestStatus" class="quest-owner-status" role="status" aria-live="polite">
+        Open this tab to manage quests.
+      </p>
+      <div id="ownerQuestAssignments" class="quest-owner-assignments" aria-live="polite"></div>
     </section>
 
   </div>
@@ -1615,6 +1694,29 @@
         </section>
     </div>
 </div>
+<!-- =========================================
+     PLAYER QUESTS
+========================================= -->
+
+<div id="questsOverlay" class="quests-overlay" hidden>
+  <section class="quests-window" role="dialog" aria-modal="true" aria-labelledby="questsTitle">
+    <header class="quests-header">
+      <div>
+        <h2 id="questsTitle">🎯 Your Quests</h2>
+        <p>Complete quests, claim coins, and keep your streak going.</p>
+      </div>
+      <button id="closeQuests" class="close-owner" type="button" aria-label="Close quests">✕</button>
+    </header>
+    <div class="quest-period-tabs" role="tablist" aria-label="Quest periods">
+      <button type="button" class="quest-period-tab active" data-period="daily" aria-selected="true">Daily</button>
+      <button type="button" class="quest-period-tab" data-period="weekly" aria-selected="false">Weekly</button>
+      <button type="button" class="quest-period-tab" data-period="monthly" aria-selected="false">Monthly</button>
+    </div>
+    <p id="myQuestStatus" class="my-quest-status" role="status" aria-live="polite">Loading quests...</p>
+    <div id="myQuestList" class="my-quest-list"></div>
+  </section>
+</div>
+
 <!-- =========================================
      LOGIN OVERLAY
 ========================================= -->
