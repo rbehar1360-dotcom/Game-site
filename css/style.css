@@ -4390,6 +4390,20 @@ z-index: 1000;
     color: var(--text);
 }
 
+.owner-message-report-quote {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border-left: 3px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.owner-message-report-status {
+    color: var(--accent-light);
+    font-size: 12px;
+}
+
 .owner-suggestion-heading {
     display: flex;
     align-items: baseline;
@@ -11941,6 +11955,206 @@ z-index: 1000;
         min-height: 36px;
         padding: 0 10px;
         font-size: 13px;
+    }
+}
+
+.blocked-users-toggle {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.blocked-users-toggle:hover,
+.blocked-user-actions button:hover,
+.private-chat-safety-actions button:hover,
+.private-message-safety-actions button:hover {
+    border-color: var(--accent);
+    color: var(--accent-light);
+}
+
+.blocked-users-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.blocked-user-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text);
+}
+
+.blocked-user-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.blocked-user-actions,
+.private-chat-safety-actions,
+.private-message-safety-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.blocked-user-actions button,
+.private-chat-safety-actions button,
+.private-message-safety-actions button {
+    padding: 6px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.private-chat-safety-actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.private-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.private-chat-safety-actions {
+    justify-content: flex-end;
+}
+
+.private-message {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.private-message.mine {
+    align-items: flex-end;
+}
+
+.private-message-safety-actions {
+    margin: 3px 0 0 6px;
+}
+
+.private-message.mine .private-message-safety-actions {
+    display: none;
+}
+
+.message-report-overlay {
+    position: fixed;
+    z-index: 10000;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(0, 0, 0, 0.72);
+}
+
+.message-report-overlay[hidden] {
+    display: none;
+}
+
+.message-report-dialog {
+    width: min(480px, 100%);
+    padding: 20px;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    border-radius: 16px;
+    background: var(--header);
+    color: var(--text);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+}
+
+.message-report-heading,
+.message-report-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.message-report-heading h2 {
+    margin: 0;
+    color: var(--title);
+}
+
+.message-report-heading p {
+    margin: 5px 0 0;
+    opacity: 0.7;
+}
+
+.message-report-heading > button,
+.message-report-actions button {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--background-1);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.message-report-dialog form {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.message-report-dialog label {
+    font-weight: 700;
+}
+
+.message-report-dialog textarea {
+    min-height: 130px;
+    padding: 11px;
+    resize: vertical;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 9px;
+    background: var(--background-1);
+    color: var(--text);
+    font: inherit;
+}
+
+.message-report-error {
+    min-height: 1.2em;
+    color: #ff8c98;
+    font-size: 13px;
+}
+
+.message-report-actions {
+    justify-content: flex-end;
+}
+
+.message-report-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (max-width: 560px) {
+    .private-chat-header {
+        padding: 8px 12px;
+        align-items: flex-start;
+    }
+
+    .private-chat-safety-actions {
+        flex-direction: column;
+    }
+
+    .blocked-user-item {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 

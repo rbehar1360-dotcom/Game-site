@@ -360,6 +360,10 @@
     async function showIncomingMessage(message) {
         if (!message || message.recipient_id !== currentUserId) return;
         if (message.sender_id === currentUserId) return;
+        if (window.isMessageUserBlocked?.(message.sender_id)) {
+            removeNotification(message.id);
+            return;
+        }
         if (
             message.read_at ||
             recentlyReadMessageIds.has(String(message.id))
@@ -513,6 +517,13 @@
         applyPopupPreference(Boolean(event.detail?.enabled));
     });
 
+    window.addEventListener("gamehub:blocked-users-refresh", () => {
+        const visible = notifications.filter(notification =>
+            window.isMessageUserBlocked?.(notification.senderId)
+        );
+        visible.forEach(notification => removeNotification(notification.id));
+    });
+
     function applyPopupPreference(enabled) {
         if (!enabled) {
             notifications.splice(0, notifications.length);
@@ -555,6 +566,8 @@
         document.getElementById("gameMessageNotificationContainer")?.remove();
         currentUserId = userId;
         if (!userId) return;
+        await window.refreshMessageBlockList?.();
+        if (attempt !== connectionAttempt) return;
 
         channel = supabase
             .channel(`game-private-messages-${userId}`)

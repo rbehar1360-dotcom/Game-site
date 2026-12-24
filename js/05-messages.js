@@ -14,6 +14,16 @@ const privateMessageSend = document.getElementById("privateMessageSend");
 const unreadMessagesBadge = document.getElementById("unreadMessagesBadge");
 const messageUserSearch = document.getElementById("messageUserSearch");
 const enableMessageNotifications = document.getElementById("enableMessageNotifications");
+const showBlockedUsersButton = document.getElementById("showBlockedUsers");
+const blockedUsersList = document.getElementById("blockedUsersList");
+const blockConversationUserButton = document.getElementById("blockConversationUser");
+const reportConversationUserButton = document.getElementById("reportConversationUser");
+const messageReportOverlay = document.getElementById("messageReportOverlay");
+const messageReportForm = document.getElementById("messageReportForm");
+const messageReportReason = document.getElementById("messageReportReason");
+const messageReportError = document.getElementById("messageReportError");
+const messageReportSubtitle = document.getElementById("messageReportSubtitle");
+const submitMessageReportButton = document.getElementById("submitMessageReport");
 
 let currentPrivateUser = null;
 let privateMessagesChannel = null;
@@ -26,6 +36,9 @@ let activeMessageUserId = null;
 let messageNotifications = [];
 let messageNotificationMenuOpen = false;
 let unreadMessageRecords = [];
+let blockedUserRecords = [];
+const blockedUserIds = new Set();
+let pendingMessageReport = null;
 const inGameMessagePopupPreferenceKey = "gameHubInGameMessagePopups";
 
 const GIF_PREFIX = "[[GIF]]";
@@ -62,6 +75,189 @@ const emojiCategories = {
 
 function safeUser(user) {
     return user && user.id ? user : null;
+}
+
+async function refreshBlockedUsers() {
+    const user = await getCurrentUser();
+    if (!safeUser(user)) {
+        blockedUserRecords = [];
+        blockedUserIds.clear();
+        renderBlockedUsers();
+        return false;
+    }
+
+    const { data, error } = await supabaseClient.rpc("get_my_blocked_users");
+    if (error) {
+        console.error("Could not load blocked users:", error);
+        if (blockedUsersList) {
+            blockedUsersList.innerHTML =
+                `<div class="messages-loading">Could not load blocked users.</div>`;
+        }
+        return false;
+    }
+
+    blockedUserRecords = (data || []).filter(record => record?.blocked_user_id);
+    blockedUserIds.clear();
+    blockedUserRecords.forEach(record =>
+        blockedUserIds.add(String(record.blocked_user_id))
+    );
+    renderBlockedUsers();
+    window.dispatchEvent(new Event("gamehub:blocked-users-refresh"));
+    return true;
+}
+
+window.isMessageUserBlocked = userId =>
+    Boolean(userId && blockedUserIds.has(String(userId)));
+window.refreshMessageBlockList = refreshBlockedUsers;
+
+function setPrivateChatSafetyActions() {
+    const targetId = currentPrivateUser?.id;
+    const isBlocked = window.isMessageUserBlocked(targetId);
+    const unavailable = !targetId;
+
+    if (blockConversationUserButton) {
+        blockConversationUserButton.disabled = unavailable;
+        blockConversationUserButton.textContent = isBlocked ? "Unblock" : "Block";
+    }
+    if (reportConversationUserButton) {
+        reportConversationUserButton.disabled = unavailable || isBlocked;
+    }
+}
+
+function openMessageReport(userId, username, messageId = null) {
+    if (!userId) return;
+    pendingMessageReport = {
+        userId: String(userId),
+        username: username || "this user",
+        messageId: messageId || null
+    };
+    messageReportSubtitle.textContent =
+        `Tell us why you are reporting ${pendingMessageReport.username}.`;
+    messageReportReason.value = "";
+    messageReportError.textContent = "";
+    messageReportOverlay.hidden = false;
+    messageReportReason.focus();
+}
+
+function closeMessageReport() {
+    if (!messageReportOverlay) return;
+    messageReportOverlay.hidden = true;
+    messageReportForm?.reset();
+    messageReportError.textContent = "";
+    pendingMessageReport = null;
+}
+
+function reportMessageUser(userId, username, messageId = null) {
+    openMessageReport(userId, username, messageId);
+}
+
+async function blockOrUnblockUser(userId, username) {
+    if (!userId) return;
+    const currentlyBlocked = window.isMessageUserBlocked(userId);
+    if (!currentlyBlocked &&
+        !window.confirm(`Block ${username || "this user"}? You will no longer be able to text each other.`)) {
+        return;
+    }
+
+    const functionName = currentlyBlocked ? "unblock_user" : "block_user";
+    let error;
+    try {
+        ({ error } = await supabaseClient.rpc(functionName, {
+            target_user_id: String(userId)
+        }));
+    } catch (requestError) {
+        console.error(`Could not ${currentlyBlocked ? "unblock" : "block"} user:`, requestError);
+        alert(`Could not ${currentlyBlocked ? "unblock" : "block"} this user. Try again.`);
+        return;
+    }
+    if (error) {
+        console.error(`Could not ${currentlyBlocked ? "unblock" : "block"} user:`, error);
+        alert(`Could not ${currentlyBlocked ? "unblock" : "block"} this user. Try again.`);
+        return;
+    }
+
+    if (currentlyBlocked) {
+        blockedUserIds.delete(String(userId));
+        blockedUserRecords = blockedUserRecords.filter(
+            record => String(record.blocked_user_id) !== String(userId)
+        );
+    } else {
+        blockedUserIds.add(String(userId));
+        blockedUserRecords.unshift({
+            blocked_user_id: String(userId),
+            username: username || "Player",
+            blocked_at: new Date().toISOString()
+        });
+    }
+    renderBlockedUsers();
+    window.dispatchEvent(new Event("gamehub:blocked-users-refresh"));
+    await refreshBlockedUsers();
+    if (currentPrivateUser?.id === userId && !currentlyBlocked) {
+        currentPrivateUser = null;
+        privateChatUsername.textContent = "Select a conversation";
+        privateMessages.innerHTML = `
+            <div class="private-empty">
+                <div class="private-empty-icon">🚫</div>
+                <h3>Conversation blocked</h3>
+                <p>Unblock this user to view or send messages.</p>
+            </div>
+        `;
+        privateMessageInput.disabled = true;
+        privateMessageSend.disabled = true;
+        privateChatStatus.textContent = "You blocked this user.";
+        setPrivateChatSafetyActions();
+    } else if (currentPrivateUser?.id === userId && currentlyBlocked) {
+        await openPrivateConversation(userId, username);
+    }
+    await loadConversations();
+}
+
+function renderBlockedUsers() {
+    if (!blockedUsersList) return;
+    blockedUsersList.replaceChildren();
+
+    if (!blockedUserRecords.length) {
+        const empty = document.createElement("div");
+        empty.className = "messages-loading";
+        empty.textContent = "You have not blocked anyone.";
+        blockedUsersList.appendChild(empty);
+    } else {
+        blockedUserRecords.forEach(record => {
+            const row = document.createElement("div");
+            row.className = "blocked-user-item";
+
+            const name = document.createElement("span");
+            name.className = "blocked-user-name";
+            name.textContent = record.username || "Player";
+
+            const actions = document.createElement("div");
+            actions.className = "blocked-user-actions";
+
+            const unblock = document.createElement("button");
+            unblock.type = "button";
+            unblock.textContent = "Unblock";
+            unblock.addEventListener("click", () =>
+                blockOrUnblockUser(record.blocked_user_id, record.username)
+            );
+
+            const report = document.createElement("button");
+            report.type = "button";
+            report.textContent = "Report";
+            report.addEventListener("click", () =>
+                reportMessageUser(record.blocked_user_id, record.username)
+            );
+
+            actions.append(unblock, report);
+            row.append(name, actions);
+            blockedUsersList.appendChild(row);
+        });
+    }
+
+    if (showBlockedUsersButton) {
+        showBlockedUsersButton.textContent = blockedUserRecords.length
+            ? `Blocked users (${blockedUserRecords.length})`
+            : "Blocked users";
+    }
 }
 
 async function findUserByUsername(username) {
@@ -317,6 +513,7 @@ function showMessageToast(
     if (
         !allowOpen ||
         !messageId ||
+        window.isMessageUserBlocked(senderId) ||
         !areInGameMessageNotificationsEnabled() ||
         messageNotifications.some(
             notification => String(notification.id) === String(messageId)
@@ -403,7 +600,9 @@ function areInGameMessageNotificationsEnabled() {
 
 function syncMessageNotifications(unreadMessages, currentUserId) {
     unreadMessageRecords = (unreadMessages || []).filter(message =>
-        message.recipient_id === currentUserId && !message.read_at
+        message.recipient_id === currentUserId &&
+        !message.read_at &&
+        !window.isMessageUserBlocked(message.sender_id)
     );
 
     if (!areInGameMessageNotificationsEnabled()) {
@@ -593,6 +792,36 @@ function addPrivateMessage(message, currentUserId) {
     meta.appendChild(time);
     bubble.appendChild(meta);
     wrapper.appendChild(bubble);
+
+    if (!mine && message.sender_id) {
+        const actions = document.createElement("div");
+        actions.className = "private-message-safety-actions";
+
+        const report = document.createElement("button");
+        report.type = "button";
+        report.textContent = "Report";
+        report.addEventListener("click", () =>
+            reportMessageUser(
+                message.sender_id,
+                currentPrivateUser?.username,
+                message.id
+            )
+        );
+
+        const block = document.createElement("button");
+        block.type = "button";
+        block.textContent = "Block";
+        block.addEventListener("click", () =>
+            blockOrUnblockUser(
+                message.sender_id,
+                currentPrivateUser?.username
+            )
+        );
+
+        actions.append(report, block);
+        wrapper.appendChild(actions);
+    }
+
     privateMessages.appendChild(wrapper);
 
     return true;
@@ -603,6 +832,17 @@ async function loadPrivateMessages(
     otherUserId
 ) {
     if (!privateMessages) return;
+
+    if (window.isMessageUserBlocked(otherUserId)) {
+        privateMessages.innerHTML = `
+            <div class="private-empty">
+                <div class="private-empty-icon">🚫</div>
+                <h3>Conversation blocked</h3>
+                <p>Unblock this user to view or send messages.</p>
+            </div>
+        `;
+        return;
+    }
 
     privateMessages.innerHTML =
         `<div class="messages-loading">Loading messages...</div>`;
@@ -711,6 +951,8 @@ function renderConversations(filter = "") {
     }
 
     filtered.forEach(conversation => {
+        if (window.isMessageUserBlocked(conversation.userId)) return;
+
         const item = document.createElement("button");
 
         item.type = "button";
@@ -806,6 +1048,15 @@ async function loadConversations() {
         return;
     }
 
+    if (!await refreshBlockedUsers()) {
+        if (requestId === conversationLoadSequence) {
+            conversationList.innerHTML =
+                `<div class="messages-loading">Could not verify blocked users. Try again.</div>`;
+        }
+        return;
+    }
+    if (requestId !== conversationLoadSequence) return;
+
     conversationList.innerHTML =
         `<div class="messages-loading">Loading conversations...</div>`;
 
@@ -852,6 +1103,8 @@ async function loadConversations() {
             message.sender_id === user.id
                 ? message.recipient_id
                 : message.sender_id;
+
+        if (window.isMessageUserBlocked(otherUserId)) return;
 
         if (!map.has(otherUserId)) {
             map.set(otherUserId, {
@@ -915,6 +1168,15 @@ async function openPrivateConversation(
     const user = await getCurrentUser();
 
     if (!safeUser(user)) return;
+    if (!await refreshBlockedUsers()) {
+        if (privateChatStatus) {
+            privateChatStatus.textContent =
+                "Could not verify block status. Please try again.";
+        }
+        if (privateMessageInput) privateMessageInput.disabled = true;
+        if (privateMessageSend) privateMessageSend.disabled = true;
+        return;
+    }
 
     currentPrivateUser = {
         id: userId,
@@ -927,23 +1189,25 @@ async function openPrivateConversation(
     }
 
     if (privateChatStatus) {
-        privateChatStatus.textContent =
-            "Private conversation";
+        privateChatStatus.textContent = window.isMessageUserBlocked(userId)
+            ? "You blocked this user."
+            : "Private conversation";
     }
 
+    const isBlocked = window.isMessageUserBlocked(userId);
     if (privateMessageInput) {
-        privateMessageInput.disabled = false;
-        privateMessageInput.focus();
+        privateMessageInput.disabled = isBlocked;
+        if (!isBlocked) privateMessageInput.focus();
     }
-
-    if (privateMessageSend) {
-        privateMessageSend.disabled = false;
-    }
+    if (privateMessageSend) privateMessageSend.disabled = isBlocked;
+    setPrivateChatSafetyActions();
 
     await loadPrivateMessages(
         user.id,
         userId
     );
+
+    if (isBlocked) return;
 
     await markMessagesRead(
         user.id,
@@ -1123,6 +1387,9 @@ function setupPrivateMessageRealtime() {
                         const incoming =
                             message.recipient_id ===
                             user.id;
+                        if (incoming && window.isMessageUserBlocked(message.sender_id)) {
+                            return;
+                        }
 
                         const isCurrentConversation =
                             currentPrivateUser &&
@@ -1288,6 +1555,11 @@ async function sendPrivateMessage(
         !safeUser(user) ||
         !currentPrivateUser
     ) {
+        return;
+    }
+
+    if (window.isMessageUserBlocked(currentPrivateUser.id)) {
+        alert("Unblock this user before sending a message.");
         return;
     }
 
@@ -2016,6 +2288,90 @@ privateMessageInput?.addEventListener(
         }
     }
 );
+
+showBlockedUsersButton?.addEventListener("click", async () => {
+    const showBlocked = blockedUsersList.hidden;
+    blockedUsersList.hidden = !showBlocked;
+    conversationList.hidden = showBlocked;
+    showBlockedUsersButton.setAttribute("aria-expanded", String(showBlocked));
+    if (showBlocked) await refreshBlockedUsers();
+});
+
+blockConversationUserButton?.addEventListener("click", () => {
+    if (!currentPrivateUser) return;
+    void blockOrUnblockUser(
+        currentPrivateUser.id,
+        currentPrivateUser.username
+    );
+});
+
+reportConversationUserButton?.addEventListener("click", () => {
+    if (!currentPrivateUser) return;
+    reportMessageUser(
+        currentPrivateUser.id,
+        currentPrivateUser.username
+    );
+});
+
+messageReportForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!pendingMessageReport) return;
+
+    const reason = messageReportReason.value.trim();
+    if (reason.length < 5 || reason.length > 1000) {
+        messageReportError.textContent =
+            "Enter a reason between 5 and 1000 characters.";
+        return;
+    }
+
+    submitMessageReportButton.disabled = true;
+    messageReportError.textContent = "";
+    let error;
+    try {
+        ({ error } = await supabaseClient.rpc(
+            "submit_private_message_report",
+            {
+                target_user_id: pendingMessageReport.userId,
+                target_message_id: pendingMessageReport.messageId,
+                report_reason: reason
+            }
+        ));
+    } catch (requestError) {
+        console.error("Could not submit private-message report:", requestError);
+        submitMessageReportButton.disabled = false;
+        messageReportError.textContent =
+            "Could not submit this report. Please try again.";
+        return;
+    }
+    submitMessageReportButton.disabled = false;
+
+    if (error) {
+        console.error("Could not submit private-message report:", error);
+        messageReportError.textContent =
+            "Could not submit this report. Please try again.";
+        return;
+    }
+
+    closeMessageReport();
+    alert("Thanks. Your report was sent to the site owner.");
+});
+
+document.getElementById("closeMessageReport")?.addEventListener(
+    "click",
+    closeMessageReport
+);
+document.getElementById("cancelMessageReport")?.addEventListener(
+    "click",
+    closeMessageReport
+);
+messageReportOverlay?.addEventListener("click", event => {
+    if (event.target === messageReportOverlay) closeMessageReport();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && messageReportOverlay && !messageReportOverlay.hidden) {
+        closeMessageReport();
+    }
+});
 
 let messageRefreshPromise = null;
 

@@ -224,6 +224,16 @@
         Problem Reports
       </button>
       <button
+        id="ownerMessageReportsTab"
+        class="owner-tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="ownerMessageReportsView"
+      >
+        Message Reports
+      </button>
+      <button
         id="ownerModeratorStatsTab"
         class="owner-tab"
         type="button"
@@ -354,6 +364,25 @@
       </div>
       <div id="ownerIssueReportsList" class="owner-suggestions-list" aria-live="polite">
         <p class="owner-loading">Open this tab to load problem reports.</p>
+      </div>
+    </section>
+
+    <section
+      id="ownerMessageReportsView"
+      class="owner-panel-view"
+      role="tabpanel"
+      aria-labelledby="ownerMessageReportsTab"
+      hidden
+    >
+      <div class="owner-suggestions-toolbar">
+        <p>Review reports submitted about private messages.</p>
+        <span id="ownerMessageReportsCount" class="owner-suggestions-count" role="status" aria-live="polite">—</span>
+        <div class="owner-suggestions-controls">
+          <button id="refreshOwnerMessageReports" type="button">↻ Refresh</button>
+        </div>
+      </div>
+      <div id="ownerMessageReportsList" class="owner-suggestions-list" aria-live="polite">
+        <p class="owner-loading">Open this tab to load message reports.</p>
       </div>
     </section>
 
@@ -1998,6 +2027,16 @@
             autocomplete="off"
           >
 
+          <button
+            id="showBlockedUsers"
+            class="blocked-users-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="blockedUsersList"
+          >
+            Blocked users
+          </button>
+
         </div>
 
         <div
@@ -2008,7 +2047,14 @@
           <div class="messages-loading">
             Loading conversations...
           </div>
+        </div>
 
+        <div
+          id="blockedUsersList"
+          class="conversation-items blocked-users-list"
+          hidden
+        >
+          <div class="messages-loading">Loading blocked users...</div>
         </div>
 
       </div>
@@ -2036,6 +2082,11 @@
               Choose someone to start messaging
             </div>
 
+          </div>
+
+          <div class="private-chat-safety-actions">
+            <button id="blockConversationUser" type="button" disabled>Block</button>
+            <button id="reportConversationUser" type="button" disabled>Report</button>
           </div>
 
         </div>
@@ -2095,6 +2146,38 @@
 
   </div>
 
+</div>
+
+<div id="messageReportOverlay" class="message-report-overlay" hidden>
+  <section
+    class="message-report-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="messageReportTitle"
+  >
+    <div class="message-report-heading">
+      <div>
+        <h2 id="messageReportTitle">Report user</h2>
+        <p id="messageReportSubtitle">Tell us what happened.</p>
+      </div>
+      <button id="closeMessageReport" type="button" aria-label="Close report form">✕</button>
+    </div>
+    <form id="messageReportForm">
+      <label for="messageReportReason">Reason</label>
+      <textarea
+        id="messageReportReason"
+        minlength="5"
+        maxlength="1000"
+        required
+        placeholder="Describe what happened (at least 5 characters)."
+      ></textarea>
+      <div id="messageReportError" class="message-report-error" role="alert"></div>
+      <div class="message-report-actions">
+        <button id="cancelMessageReport" type="button">Cancel</button>
+        <button id="submitMessageReport" type="submit">Send report</button>
+      </div>
+    </form>
+  </section>
 </div>
 
 

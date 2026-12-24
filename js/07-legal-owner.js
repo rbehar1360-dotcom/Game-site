@@ -330,6 +330,9 @@ const ownerSuggestionsTab =
 const ownerIssueReportsTab =
     document.getElementById("ownerIssueReportsTab");
 
+const ownerMessageReportsTab =
+    document.getElementById("ownerMessageReportsTab");
+
 const ownerCoinsHistoryTab =
     document.getElementById("ownerCoinsHistoryTab");
 
@@ -348,6 +351,9 @@ const ownerSuggestionsView =
 const ownerIssueReportsView =
     document.getElementById("ownerIssueReportsView");
 
+const ownerMessageReportsView =
+    document.getElementById("ownerMessageReportsView");
+
 const ownerCoinsHistoryView =
     document.getElementById("ownerCoinsHistoryView");
 
@@ -363,6 +369,9 @@ const ownerSuggestionsList =
 const ownerIssueReportsList =
     document.getElementById("ownerIssueReportsList");
 
+const ownerMessageReportsList =
+    document.getElementById("ownerMessageReportsList");
+
 const ownerSuggestionsSort =
     document.getElementById("ownerSuggestionsSort");
 
@@ -374,6 +383,9 @@ const ownerSuggestionsCount =
 
 const ownerIssueReportsCount =
     document.getElementById("ownerIssueReportsCount");
+
+const ownerMessageReportsCount =
+    document.getElementById("ownerMessageReportsCount");
 
 const moderatorSuggestionsList =
     document.getElementById("moderatorSuggestionsList");
@@ -449,6 +461,7 @@ let ownerUserDetailsLoaded = false;
 let ownerSuggestions = [];
 let moderatorSuggestions = [];
 let ownerIssueReports = [];
+let ownerMessageReports = [];
 let moderatorIssueReports = [];
 let ownerModeratorStats = [];
 let currentUserIsAdmin = false;
@@ -915,6 +928,157 @@ async function loadOwnerIssueReports() {
     renderOwnerIssueReports();
 }
 
+async function loadOwnerMessageReports() {
+    if (!ownerMessageReportsList) return;
+
+    ownerMessageReportsList.innerHTML =
+        '<p class="owner-loading">Loading message reports...</p>';
+    updateSubmissionCount(ownerMessageReportsCount, null, "message report");
+
+    if (!await checkAdmin()) {
+        ownerMessageReportsList.innerHTML =
+            '<p class="owner-error">You do not have permission to view message reports.</p>';
+        return;
+    }
+
+    const { data, error } = await supabaseClient.rpc(
+        "admin_list_private_message_reports"
+    );
+    if (error) {
+        console.error("Could not load private-message reports:", error);
+        ownerMessageReportsList.innerHTML =
+            '<p class="owner-error">Could not load message reports. Apply the messaging-safety SQL migration, then refresh.</p>';
+        showOwnerNotification("Could not load message reports.", "error");
+        return;
+    }
+    if (!Array.isArray(data)) {
+        console.error("Private-message reports returned an invalid response:", data);
+        ownerMessageReportsList.innerHTML =
+            '<p class="owner-error">The message reports query returned an invalid response.</p>';
+        return;
+    }
+
+    ownerMessageReports = data;
+    renderOwnerMessageReports();
+}
+
+function renderOwnerMessageReports() {
+    if (!ownerMessageReportsList) return;
+
+    ownerMessageReportsList.replaceChildren();
+    updateSubmissionCount(
+        ownerMessageReportsCount,
+        ownerMessageReports.length,
+        "message report"
+    );
+    if (!ownerMessageReports.length) {
+        const empty = document.createElement("p");
+        empty.className = "owner-loading";
+        empty.textContent = "No private-message reports need review.";
+        ownerMessageReportsList.appendChild(empty);
+        return;
+    }
+
+    ownerMessageReports.forEach(report => {
+        const card = document.createElement("article");
+        card.className = "owner-suggestion-card";
+
+        const heading = document.createElement("div");
+        heading.className = "owner-suggestion-heading";
+        const title = document.createElement("h3");
+        title.textContent = `Report about ${report.reported_username || "Player"}`;
+        const reporter = document.createElement("span");
+        reporter.className = "owner-suggestion-username";
+        reporter.textContent = `From ${report.reporter_username || "Player"}`;
+        const status = document.createElement("span");
+        status.className = "owner-message-report-status";
+        status.textContent = report.status === "resolved" ? "Reviewed" : "Needs review";
+        heading.append(title, reporter, status);
+
+        const reason = document.createElement("p");
+        reason.className = "owner-suggestion-reason";
+        reason.textContent = report.reason || "No reason provided.";
+        card.append(heading, reason);
+
+        if (report.message_text) {
+            const message = document.createElement("blockquote");
+            message.className = "owner-message-report-quote";
+            message.textContent = report.message_text;
+            card.appendChild(message);
+        }
+
+        const submitted = document.createElement("div");
+        submitted.className = "owner-suggestion-no-link";
+        const submittedDate = new Date(report.created_at);
+        submitted.textContent = Number.isNaN(submittedDate.getTime())
+            ? "Submitted date unavailable"
+            : `Submitted ${submittedDate.toLocaleString()}`;
+        card.appendChild(submitted);
+
+        const actions = document.createElement("div");
+        actions.className = "owner-suggestion-actions";
+
+        const mute = document.createElement("button");
+        mute.type = "button";
+        mute.textContent = report.is_muted ? "Unmute user" : "Mute user";
+        mute.addEventListener("click", () =>
+            reviewPrivateMessageReport(report, "mute", mute, resolve)
+        );
+
+        const resolve = document.createElement("button");
+        resolve.type = "button";
+        resolve.textContent = report.status === "resolved" ? "Reviewed" : "Mark reviewed";
+        resolve.disabled = report.status === "resolved";
+        resolve.addEventListener("click", () =>
+            reviewPrivateMessageReport(report, "resolve", mute, resolve)
+        );
+        actions.append(mute, resolve);
+        card.appendChild(actions);
+        ownerMessageReportsList.appendChild(card);
+    });
+}
+
+async function reviewPrivateMessageReport(report, action, ...buttons) {
+    if (!report?.id || !report?.reported_user_id || !await checkAdmin()) {
+        showOwnerNotification("You do not have permission to manage this report.", "error");
+        return;
+    }
+
+    buttons.forEach(button => { button.disabled = true; });
+    const functionName = action === "resolve"
+        ? "admin_resolve_private_message_report"
+        : "admin_set_user_mute";
+    const arguments_ = action === "resolve"
+        ? { target_report_id: report.id }
+        : {
+            target_user_id: report.reported_user_id,
+            should_mute: !report.is_muted
+        };
+
+    const { error } = await supabaseClient.rpc(functionName, arguments_);
+    if (error) {
+        console.error(`Could not ${action} private-message report:`, error);
+        showOwnerNotification(
+            action === "resolve"
+                ? "Could not mark the report reviewed."
+                : "Could not change the user's mute status.",
+            "error"
+        );
+        buttons.forEach(button => { button.disabled = false; });
+        return;
+    }
+
+    showOwnerNotification(
+        action === "resolve"
+            ? "Report marked reviewed."
+            : report.is_muted
+                ? "User unmuted."
+                : "User muted from texting and chat.",
+        "success"
+    );
+    await loadOwnerMessageReports();
+}
+
 async function loadOwnerCoinsHistory() {
 
     if (!ownerCoinsHistoryStatus || !ownerCoinsHistoryStats) {
@@ -1207,6 +1371,7 @@ async function activateOwnerTab(selectedTab) {
         [ownerUsersTab, ownerUsersView],
         [ownerSuggestionsTab, ownerSuggestionsView],
         [ownerIssueReportsTab, ownerIssueReportsView],
+        [ownerMessageReportsTab, ownerMessageReportsView],
         [ownerModeratorStatsTab, ownerModeratorStatsView],
         [ownerCoinsHistoryTab, ownerCoinsHistoryView],
         [ownerQuestsTab, ownerQuestsView]
@@ -1227,6 +1392,8 @@ async function activateOwnerTab(selectedTab) {
         await loadOwnerSuggestions();
     } else if (selectedTab === ownerIssueReportsTab) {
         await loadOwnerIssueReports();
+    } else if (selectedTab === ownerMessageReportsTab) {
+        await loadOwnerMessageReports();
     } else if (selectedTab === ownerCoinsHistoryTab) {
         await loadOwnerCoinsHistory();
     } else if (selectedTab === ownerModeratorStatsTab) {
@@ -2760,6 +2927,7 @@ if (closeModeratorPanel) {
     ownerUsersTab,
     ownerSuggestionsTab,
     ownerIssueReportsTab,
+    ownerMessageReportsTab,
     ownerModeratorStatsTab,
     ownerCoinsHistoryTab,
     ownerQuestsTab
@@ -2772,6 +2940,11 @@ if (closeModeratorPanel) {
 if (refreshOwnerCoinsHistory) {
     refreshOwnerCoinsHistory.addEventListener("click", loadOwnerCoinsHistory);
 }
+
+document.getElementById("refreshOwnerMessageReports")?.addEventListener(
+    "click",
+    loadOwnerMessageReports
+);
 
 if (refreshOwnerModeratorStats) {
     refreshOwnerModeratorStats.addEventListener("click", loadOwnerModeratorStats);
@@ -2924,6 +3097,7 @@ supabaseClient.auth.onAuthStateChange(
             ownerSuggestions = [];
             moderatorSuggestions = [];
             ownerIssueReports = [];
+            ownerMessageReports = [];
             moderatorIssueReports = [];
             ownerModeratorStats = [];
 
