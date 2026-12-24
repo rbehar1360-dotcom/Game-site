@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS public.private_message_reports (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     reporter_id uuid NOT NULL REFERENCES auth.users (id) ON DELETE CASCADE,
     reported_user_id uuid NOT NULL REFERENCES auth.users (id) ON DELETE CASCADE,
-    message_id uuid REFERENCES public.private_messages (id) ON DELETE SET NULL,
+    message_id bigint REFERENCES public.private_messages (id) ON DELETE SET NULL,
     message_text text,
     reason text NOT NULL CHECK (char_length(btrim(reason)) BETWEEN 5 AND 1000),
     status text NOT NULL DEFAULT 'pending'
@@ -189,7 +189,7 @@ $$;
 
 CREATE OR REPLACE FUNCTION public.submit_private_message_report(
     target_user_id uuid,
-    target_message_id uuid,
+    target_message_id bigint,
     report_reason text
 )
 RETURNS uuid
@@ -347,7 +347,7 @@ REVOKE ALL ON FUNCTION public.enforce_chat_message_safety() FROM PUBLIC, anon, a
 REVOKE ALL ON FUNCTION public.block_user(uuid) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.unblock_user(uuid) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.get_my_blocked_users() FROM PUBLIC, anon;
-REVOKE ALL ON FUNCTION public.submit_private_message_report(uuid, uuid, text) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.submit_private_message_report(uuid, bigint, text) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.admin_list_private_message_reports() FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.admin_set_user_mute(uuid, boolean) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.admin_resolve_private_message_report(uuid) FROM PUBLIC, anon;
@@ -355,7 +355,7 @@ REVOKE ALL ON FUNCTION public.admin_resolve_private_message_report(uuid) FROM PU
 GRANT EXECUTE ON FUNCTION public.block_user(uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.unblock_user(uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.get_my_blocked_users() TO authenticated;
-GRANT EXECUTE ON FUNCTION public.submit_private_message_report(uuid, uuid, text) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.submit_private_message_report(uuid, bigint, text) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_list_private_message_reports() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_set_user_mute(uuid, boolean) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_resolve_private_message_report(uuid) TO authenticated;

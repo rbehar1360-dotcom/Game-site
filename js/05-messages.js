@@ -129,7 +129,7 @@ function openMessageReport(userId, username, messageId = null) {
     pendingMessageReport = {
         userId: String(userId),
         username: username || "this user",
-        messageId: messageId || null
+        messageId: messageId ? String(messageId) : null
     };
     messageReportSubtitle.textContent =
         `Tell us why you are reporting ${pendingMessageReport.username}.`;
