@@ -6,17 +6,6 @@ Ralph's Unblocked Games is a browser-based collection of free games. Browse the 
 
 Alongside its game pages, the site has community and account features, including profiles, chat, direct messages, leaderboards, achievements, ranks, and quests.
 
-## Project contents
-
-- `index.html` is the main game hub.
-- `games/` contains individual game pages.
-- `GameFiles/` and `Game Images/` contain game and site assets.
-- `css/` and `js/` contain the site's styles and browser-side code.
-- `about/` contains information pages.
-- `sql/` contains database migrations for site features.
-
-The site is built with HTML, CSS, and JavaScript, with Supabase integration for account and community functionality.
-
 ## Branch and hosting status
 
-The `main` branch is the Netlify-oriented version of the site. It is an older version and is not as up to date as the `cloudflare` branch. For the latest site content and features, use `cloudflare`.
+The `main` branch is the older, Netlify-oriented branch and is not as up to date as `cloudflare`. Its current tree contains this README but not the game site's application files. For the complete site and the latest content and features, use the `cloudflare` branch.
