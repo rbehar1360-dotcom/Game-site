@@ -2211,7 +2211,20 @@
 
     </div>
 
-    <section class="game-wheel" aria-labelledby="gameWheelTitle">
+    <div class="random-game-toggle-row">
+        <button
+            id="toggleGameWheel"
+            class="random-game-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="gameWheel"
+        >
+            <span aria-hidden="true">🎲</span>
+            <span id="randomGameToggleLabel">Random game</span>
+        </button>
+    </div>
+
+    <section id="gameWheel" class="game-wheel" aria-labelledby="gameWheelTitle" hidden>
         <div class="game-wheel-copy">
             <span class="game-wheel-eyebrow">YOUR NEXT ADVENTURE</span>
             <h2 id="gameWheelTitle">Can't decide what to play?</h2>

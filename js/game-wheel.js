@@ -2,10 +2,27 @@
     const canvas = document.getElementById("gameWheelCanvas");
     const spinButton = document.getElementById("spinGameWheel");
     const status = document.getElementById("gameWheelStatus");
+    const wheel = document.getElementById("gameWheel");
+    const toggleButton = document.getElementById("toggleGameWheel");
+    const toggleLabel = document.getElementById("randomGameToggleLabel");
 
-    if (!(canvas instanceof HTMLCanvasElement) || !spinButton || !status) {
+    if (
+        !(canvas instanceof HTMLCanvasElement) ||
+        !spinButton ||
+        !status ||
+        !wheel ||
+        !toggleButton ||
+        !toggleLabel
+    ) {
         return;
     }
+
+    toggleButton.addEventListener("click", () => {
+        const isOpen = toggleButton.getAttribute("aria-expanded") !== "true";
+        wheel.hidden = !isOpen;
+        toggleButton.setAttribute("aria-expanded", String(isOpen));
+        toggleLabel.textContent = isOpen ? "Close wheel" : "Random game";
+    });
 
     const context = canvas.getContext("2d");
     if (!context) {
