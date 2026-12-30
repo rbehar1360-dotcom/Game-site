@@ -58,6 +58,7 @@
   <script src="js/overlay-stack.js" defer></script>
   <script src="js/01-core-auth.js" defer></script>
 <script src="js/02-games.js" defer></script>
+<script src="js/game-wheel.js" defer></script>
 <script src="js/03-stats-shop.js" defer></script>
 <script src="js/04-chat.js" defer></script>
 <script src="js/05-messages.js" defer></script>
@@ -2210,6 +2211,32 @@
 
     </div>
 
+    <section class="game-wheel" aria-labelledby="gameWheelTitle">
+        <div class="game-wheel-copy">
+            <span class="game-wheel-eyebrow">YOUR NEXT ADVENTURE</span>
+            <h2 id="gameWheelTitle">Can't decide what to play?</h2>
+            <p>Give the wheel a spin and let fate pick your next game.</p>
+            <button id="spinGameWheel" class="spin-game-wheel" type="button">
+                <span aria-hidden="true">✦</span>
+                Spin the wheel
+            </button>
+            <p id="gameWheelStatus" class="game-wheel-status" aria-live="polite">
+                Every game is in the running.
+            </p>
+        </div>
+        <div class="game-wheel-stage">
+            <span class="game-wheel-pointer" aria-hidden="true"></span>
+            <canvas
+                id="gameWheelCanvas"
+                class="game-wheel-canvas"
+                width="360"
+                height="360"
+                role="img"
+                aria-label="Wheel of games"
+            ></canvas>
+            <div class="game-wheel-hub" aria-hidden="true">?</div>
+        </div>
+    </section>
 
     <div class="game-filter-row">
 
